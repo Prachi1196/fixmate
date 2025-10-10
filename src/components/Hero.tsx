@@ -24,15 +24,18 @@ const Hero = () => {
           </div>
           
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-            Expert Repairs,{" "}
+            <span className="text-primary font-extrabold">Licensed</span> Technicians At Your Door Within{" "}
             <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-gradient">
-              Right at Your Door
+              2 Hours
             </span>
           </h1>
           
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl">
-            Connect with verified technicians for all your repair and maintenance needs. 
-            Fast, reliable, and professional service guaranteed.
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl flex flex-wrap items-center gap-2">
+            <span>Fixed prices</span>
+            <span className="text-primary">•</span>
+            <span>No hidden charges</span>
+            <span className="text-primary">•</span>
+            <span>Background-checked professionals</span>
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
