@@ -1,12 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Wrench } from "lucide-react";
-import heroImage from "@/assets/hero-bg.jpg";
+import heroImage from "@/assets/hero-background.jpg";
 
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img 
+          src={heroImage} 
+          alt="Professional technician at work" 
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/98 via-background/90 to-background/70" />
+      </div>
+
       {/* Content */}
-      <div className="container relative px-4 md:px-6">
+      <div className="container relative z-10 px-4 md:px-6">
         <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
           <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm">
             <Wrench className="h-4 w-4" />
