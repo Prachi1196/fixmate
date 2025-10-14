@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Wrench, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useState } from "react";
+import logo from "@/assets/logo.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,11 +11,8 @@ const Navbar = () => {
       <div className="container px-4 md:px-6">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary">
-              <Wrench className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold">FixMate</span>
+          <div className="flex items-center gap-3">
+            <img src={logo} alt="FixMate Logo" className="h-12 w-auto" />
           </div>
 
           {/* Desktop Navigation */}
