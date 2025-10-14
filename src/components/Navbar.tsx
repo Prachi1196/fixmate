@@ -12,7 +12,7 @@ const Navbar = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <img src={logo} alt="FixMate Logo" className="h-12 w-auto" />
+            <img src={logo} alt="FixMate Logo" className="h-12 w-auto mix-blend-multiply dark:mix-blend-screen opacity-90" />
           </div>
 
           {/* Desktop Navigation */}
