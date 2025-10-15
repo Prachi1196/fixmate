@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Wrench, Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -38,9 +39,11 @@ const Navbar = () => {
             <Button variant="ghost">
               Sign In
             </Button>
-            <Button variant="gradient">
-              Get Started
-            </Button>
+            <Link to="/book-service">
+              <Button variant="gradient">
+                Get Started
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -71,9 +74,11 @@ const Navbar = () => {
               <Button variant="ghost" className="w-full">
                 Sign In
               </Button>
-              <Button variant="gradient" className="w-full">
-                Get Started
-              </Button>
+              <Link to="/book-service" className="w-full">
+                <Button variant="gradient" className="w-full">
+                  Get Started
+                </Button>
+              </Link>
             </div>
           </div>
         )}

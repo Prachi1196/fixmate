@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Wrench } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-background.jpg";
 
 const Hero = () => {
@@ -39,22 +40,24 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Button size="xl" variant="gradient" className="group">
-              Book a Service
-              <svg
-                className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M13 7l5 5m0 0l-5 5m5-5H6"
-                />
-              </svg>
-            </Button>
+            <Link to="/book-service">
+              <Button size="xl" variant="gradient" className="group">
+                Book a Service
+                <svg
+                  className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M13 7l5 5m0 0l-5 5m5-5H6"
+                  />
+                </svg>
+              </Button>
+            </Link>
             
             <Button size="xl" variant="outline">
               Join as Technician
