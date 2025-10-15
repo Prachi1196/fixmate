@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Wrench, Menu } from "lucide-react";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-lg border-b border-border">
@@ -36,7 +37,7 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost">
+            <Button variant="ghost" onClick={() => navigate('/auth')}>
               Sign In
             </Button>
             <Link to="/book-service">
@@ -71,7 +72,7 @@ const Navbar = () => {
               About
             </a>
             <div className="flex flex-col gap-2 pt-4">
-              <Button variant="ghost" className="w-full">
+              <Button variant="ghost" className="w-full" onClick={() => navigate('/auth')}>
                 Sign In
               </Button>
               <Link to="/book-service" className="w-full">
