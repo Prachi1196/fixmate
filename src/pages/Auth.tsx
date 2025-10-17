@@ -1,29 +1,72 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Mail, Wrench } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { toast } from "sonner";
 
 const Auth = () => {
-  const [showGoogleModal, setShowGoogleModal] = useState(false);
   const [showEmailForm, setShowEmailForm] = useState(false);
+  const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
+  
+  const { user, signInWithGoogle, signInWithEmail, signUpWithEmail } = useAuth();
+  const navigate = useNavigate();
 
-  const handleGoogleSignIn = () => {
-    setShowGoogleModal(true);
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (user) {
+      navigate('/dashboard');
+    }
+  }, [user, navigate]);
+
+  const handleGoogleSignIn = async () => {
+    setLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (error) {
+      console.error('Google sign-in failed:', error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleEmailSignIn = () => {
     setShowEmailForm(true);
+    setIsSignUp(false);
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
+  const handleEmailSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle email sign-in logic here
-    console.log("Email sign-in:", email, password);
+    
+    if (!email || !password) {
+      toast.error('Please fill in all fields');
+      return;
+    }
+
+    if (isSignUp && !name) {
+      toast.error('Please enter your name');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      if (isSignUp) {
+        await signUpWithEmail(email, password, name);
+      } else {
+        await signInWithEmail(email, password);
+      }
+      navigate('/dashboard');
+    } catch (error) {
+      // Error handling is done in AuthContext
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -52,9 +95,10 @@ const Auth = () => {
             <div className="relative animate-fade-in">
               <Button
                 onClick={handleGoogleSignIn}
+                disabled={loading}
                 variant="default"
                 size="lg"
-                className="w-full relative group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.3)] active:scale-95"
+                className="w-full relative group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.3)] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                 style={{ animationDelay: "0ms" }}
               >
                 <div className="flex items-center justify-center gap-3 w-full">
@@ -87,9 +131,10 @@ const Auth = () => {
             {/* Email Sign-in Button */}
             <Button
               onClick={handleEmailSignIn}
+              disabled={loading}
               variant="default"
               size="lg"
-              className="w-full group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.3)] active:scale-95 animate-fade-in"
+              className="w-full group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_30px_rgba(124,58,237,0.3)] active:scale-95 animate-fade-in disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ animationDelay: "150ms" }}
             >
               <div className="flex items-center justify-center gap-3 w-full">
@@ -101,6 +146,20 @@ const Auth = () => {
         ) : (
           /* Email/Password Form */
           <form onSubmit={handleEmailSubmit} className="space-y-4 animate-fade-in">
+            {isSignUp && (
+              <div className="space-y-2">
+                <Label htmlFor="name">Full Name</Label>
+                <Input
+                  id="name"
+                  type="text"
+                  placeholder="John Doe"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="bg-background/50 border-muted"
+                />
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -118,10 +177,11 @@ const Auth = () => {
               <Input
                 id="password"
                 type="password"
-                placeholder="Enter your password"
+                placeholder={isSignUp ? "Create a password (min. 6 characters)" : "Enter your password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                minLength={6}
                 className="bg-background/50 border-muted"
               />
             </div>
@@ -131,17 +191,22 @@ const Auth = () => {
                 variant="outline"
                 className="flex-1"
                 onClick={() => setShowEmailForm(false)}
+                disabled={loading}
               >
                 Back
               </Button>
-              <Button type="submit" className="flex-1">
-                Sign In
+              <Button type="submit" className="flex-1" disabled={loading}>
+                {loading ? 'Please wait...' : (isSignUp ? 'Sign Up' : 'Sign In')}
               </Button>
             </div>
             <p className="text-center text-sm text-muted-foreground">
-              Don't have an account?{" "}
-              <button type="button" className="text-primary hover:underline">
-                Create one
+              {isSignUp ? "Already have an account? " : "Don't have an account? "}
+              <button 
+                type="button" 
+                className="text-primary hover:underline"
+                onClick={() => setIsSignUp(!isSignUp)}
+              >
+                {isSignUp ? 'Sign in' : 'Create one'}
               </button>
             </p>
           </form>
@@ -155,41 +220,6 @@ const Auth = () => {
         </p>
       </div>
 
-      {/* Google Account Selection Modal */}
-      <Dialog open={showGoogleModal} onOpenChange={setShowGoogleModal}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="text-center">Choose an account</DialogTitle>
-          </DialogHeader>
-          <div className="space-y-2 py-4">
-            <button className="w-full flex items-center gap-3 p-4 hover:bg-accent rounded-lg transition-colors">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-semibold">
-                JD
-              </div>
-              <div className="flex-1 text-left">
-                <p className="font-medium">john.doe@example.com</p>
-                <p className="text-sm text-muted-foreground">John Doe</p>
-              </div>
-            </button>
-            <button className="w-full flex items-center gap-3 p-4 hover:bg-accent rounded-lg transition-colors">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center text-white font-semibold">
-                AS
-              </div>
-              <div className="flex-1 text-left">
-                <p className="font-medium">alice.smith@example.com</p>
-                <p className="text-sm text-muted-foreground">Alice Smith</p>
-              </div>
-            </button>
-          </div>
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={() => setShowGoogleModal(false)}
-          >
-            Use another account
-          </Button>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 };
