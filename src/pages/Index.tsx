@@ -5,16 +5,44 @@ import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const Index = () => {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.state?.scrollTo) {
+      const sectionId = location.state.scrollTo;
+      setTimeout(() => {
+        const element = document.getElementById(sectionId);
+        if (element) {
+          const offset = 80;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - offset;
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+        }
+      }, 100);
+    }
+  }, [location]);
+
   return (
     <div className="min-h-screen">
       <Navbar />
       <main className="pt-16">
         <Hero />
-        <Services />
-        <HowItWorks />
-        <Features />
+        <div id="services">
+          <Services />
+        </div>
+        <div id="how-it-works">
+          <HowItWorks />
+        </div>
+        <div id="features">
+          <Features />
+        </div>
         <CTASection />
       </main>
       <Footer />

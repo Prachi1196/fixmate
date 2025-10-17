@@ -1,11 +1,40 @@
 import { Button } from "@/components/ui/button";
-import { Wrench, Menu } from "lucide-react";
+import { Wrench, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
+
+  const scrollToSection = (sectionId: string) => {
+    if (isHomePage) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        const offset = 80;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+    } else {
+      navigate('/', { state: { scrollTo: sectionId } });
+    }
+    setIsOpen(false);
+  };
+
+  const handleNavClick = (path: string, sectionId?: string) => {
+    if (sectionId) {
+      scrollToSection(sectionId);
+    } else {
+      navigate(path);
+      setIsOpen(false);
+    }
+  };
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-lg border-b border-border">
@@ -21,18 +50,30 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">
+            <button 
+              onClick={() => handleNavClick('/services', 'services')}
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
               Services
-            </a>
-            <a href="#how-it-works" className="text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/how-it-works', 'how-it-works')}
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
               How It Works
-            </a>
-            <a href="#features" className="text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/features', 'features')}
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
               Features
-            </a>
-            <a href="#about" className="text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/about')}
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
               About
-            </a>
+            </button>
           </div>
 
           {/* Desktop CTA */}
@@ -51,31 +92,44 @@ const Navbar = () => {
           <button 
             className="md:hidden"
             onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
           >
-            <Menu className="h-6 w-6" />
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden py-4 space-y-4 border-t border-border">
-            <a href="#services" className="block text-sm font-medium hover:text-primary transition-colors">
+          <div className="md:hidden py-4 space-y-4 border-t border-border animate-fade-in">
+            <button 
+              onClick={() => handleNavClick('/services', 'services')}
+              className="block w-full text-left text-sm font-medium hover:text-primary transition-colors"
+            >
               Services
-            </a>
-            <a href="#how-it-works" className="block text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/how-it-works', 'how-it-works')}
+              className="block w-full text-left text-sm font-medium hover:text-primary transition-colors"
+            >
               How It Works
-            </a>
-            <a href="#features" className="block text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/features', 'features')}
+              className="block w-full text-left text-sm font-medium hover:text-primary transition-colors"
+            >
               Features
-            </a>
-            <a href="#about" className="block text-sm font-medium hover:text-primary transition-colors">
+            </button>
+            <button 
+              onClick={() => handleNavClick('/about')}
+              className="block w-full text-left text-sm font-medium hover:text-primary transition-colors"
+            >
               About
-            </a>
+            </button>
             <div className="flex flex-col gap-2 pt-4">
-              <Button variant="ghost" className="w-full" onClick={() => navigate('/auth')}>
+              <Button variant="ghost" className="w-full" onClick={() => { navigate('/auth'); setIsOpen(false); }}>
                 Sign In
               </Button>
-              <Link to="/book-service" className="w-full">
+              <Link to="/book-service" className="w-full" onClick={() => setIsOpen(false)}>
                 <Button variant="gradient" className="w-full">
                   Get Started
                 </Button>
