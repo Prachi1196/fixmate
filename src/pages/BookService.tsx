@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   Wrench, Zap, Wind, Package, Hammer, Paintbrush,
   Calendar, Clock, MapPin, Phone, Mail, User,
@@ -14,6 +14,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 
 const services = [
   { id: "plumbing", name: "Plumbing", icon: Wrench, price: "From ₹699", description: "Pipe fixes, leak repairs, installations" },
@@ -33,10 +37,31 @@ const timeSlots = [
   { time: "6-8 PM", available: 3 },
 ];
 
+interface Technician {
+  id: string;
+  business_name: string | null;
+  bio: string | null;
+  profile_picture: string | null;
+  services: string[];
+  experience_years: number | null;
+  hourly_rate: number;
+  response_time_avg: number | null;
+  is_verified: boolean;
+  rating_average: number;
+  total_jobs: number;
+  completed_jobs: number;
+}
+
 const BookService = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { toast } = useToast();
   const [step, setStep] = useState(1);
+  const [technicians, setTechnicians] = useState<Technician[]>([]);
+  const [loadingTechnicians, setLoadingTechnicians] = useState(false);
   const [formData, setFormData] = useState({
     service: "",
+    technicianId: "",
     description: "",
     date: "",
     timeSlot: "",
@@ -58,14 +83,68 @@ const BookService = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [bookingId] = useState("FXM" + Math.random().toString(36).substr(2, 9).toUpperCase());
 
-  const progress = (step / 5) * 100;
+  const progress = (step / 6) * 100;
+
+  useEffect(() => {
+    // Check if technician and service were pre-selected from profile page
+    if (location.state?.technicianId) {
+      updateFormData("technicianId", location.state.technicianId);
+      if (location.state.serviceType) {
+        const serviceId = location.state.serviceType.toLowerCase().replace(' ', '');
+        updateFormData("service", serviceId);
+      }
+      setStep(3); // Skip to date/time selection
+    }
+  }, [location.state]);
+
+  useEffect(() => {
+    if (formData.service && step === 2) {
+      fetchTechnicians();
+    }
+  }, [formData.service, step]);
+
+  const fetchTechnicians = async () => {
+    setLoadingTechnicians(true);
+    try {
+      const selectedService = services.find(s => s.id === formData.service);
+      if (!selectedService) return;
+
+      let query = supabase
+        .from("technicians")
+        .select("*")
+        .eq("is_active", true)
+        .eq("is_verified", true)
+        .contains("services", [selectedService.name]);
+
+      const { data, error } = await query;
+      if (error) throw error;
+
+      // Sort by recommended
+      const sorted = (data || []).sort((a, b) => {
+        const scoreA = a.rating_average * 0.5 + (a.completed_jobs / 100) * 0.3 + (a.is_verified ? 20 : 0);
+        const scoreB = b.rating_average * 0.5 + (b.completed_jobs / 100) * 0.3 + (b.is_verified ? 20 : 0);
+        return scoreB - scoreA;
+      });
+
+      setTechnicians(sorted);
+    } catch (error) {
+      console.error("Error fetching technicians:", error);
+      toast({
+        title: "Error",
+        description: "Failed to load technicians. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoadingTechnicians(false);
+    }
+  };
 
   const updateFormData = (field: string, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
   const nextStep = () => {
-    if (step < 5) setStep(step + 1);
+    if (step < 6) setStep(step + 1);
   };
 
   const prevStep = () => {
@@ -76,9 +155,11 @@ const BookService = () => {
     setIsLoading(true);
     setTimeout(() => {
       setIsLoading(false);
-      setStep(5);
+      setStep(6);
     }, 2000);
   };
+
+  const selectedTechnician = technicians.find(t => t.id === formData.technicianId);
 
   const generateDates = () => {
     const dates = [];
@@ -105,7 +186,7 @@ const BookService = () => {
         <div className="mb-8">
           <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Book a Service</h1>
           <Progress value={progress} className="h-2" />
-          <p className="text-muted-foreground mt-2">Step {step} of 5</p>
+          <p className="text-muted-foreground mt-2">Step {step} of 6</p>
         </div>
 
         {/* Step 1: Service Selection */}
@@ -162,7 +243,14 @@ const BookService = () => {
               </CardContent>
             </Card>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end gap-2">
+              <Button
+                onClick={() => navigate(`/services/${formData.service}/technicians`)}
+                variant="outline"
+                size="lg"
+              >
+                Browse All Technicians
+              </Button>
               <Button
                 onClick={nextStep}
                 disabled={!formData.service}
@@ -175,9 +263,168 @@ const BookService = () => {
           </div>
         )}
 
-        {/* Step 2: Date & Time Selection */}
+        {/* Step 2: Technician Selection */}
         {step === 2 && (
           <div className="space-y-6 animate-fade-in">
+            <Card>
+              <CardHeader>
+                <CardTitle>Select Your Technician</CardTitle>
+                <CardDescription>
+                  Choose from {technicians.length} verified {services.find(s => s.id === formData.service)?.name} professionals
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                {loadingTechnicians ? (
+                  <div className="flex items-center justify-center py-12">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+                  </div>
+                ) : technicians.length === 0 ? (
+                  <div className="text-center py-12">
+                    <p className="text-muted-foreground mb-4">No technicians available for this service.</p>
+                    <Button onClick={() => setStep(1)} variant="outline">
+                      Choose Different Service
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {technicians.slice(0, 5).map((tech) => (
+                      <button
+                        key={tech.id}
+                        onClick={() => updateFormData("technicianId", tech.id)}
+                        className={cn(
+                          "w-full p-4 rounded-lg border-2 transition-all text-left hover:shadow-lg",
+                          formData.technicianId === tech.id
+                            ? "border-primary bg-primary/10"
+                            : "border-border hover:border-primary/50"
+                        )}
+                      >
+                        <div className="flex items-start gap-4">
+                          <Avatar className="h-16 w-16">
+                            <AvatarImage src={tech.profile_picture || undefined} />
+                            <AvatarFallback className="text-xl">
+                              {(tech.business_name || "T").charAt(0).toUpperCase()}
+                            </AvatarFallback>
+                          </Avatar>
+
+                          <div className="flex-1">
+                            <div className="flex items-start justify-between mb-2">
+                              <div>
+                                <h3 className="font-bold text-lg">{tech.business_name || "Professional Technician"}</h3>
+                                {tech.experience_years && (
+                                  <p className="text-sm text-muted-foreground">{tech.experience_years} years experience</p>
+                                )}
+                              </div>
+                              {tech.is_verified && (
+                                <Badge variant="secondary" className="text-xs">
+                                  <CheckCircle className="h-3 w-3 mr-1" />
+                                  Verified
+                                </Badge>
+                              )}
+                            </div>
+
+                            <div className="flex items-center gap-2 mb-2">
+                              <div className="flex items-center gap-1">
+                                <Star className="h-4 w-4 fill-primary text-primary" />
+                                <span className="font-semibold">{tech.rating_average.toFixed(1)}</span>
+                              </div>
+                              <span className="text-muted-foreground text-sm">({tech.total_jobs} reviews)</span>
+                              <span className="text-muted-foreground">•</span>
+                              <span className="text-sm">{tech.completed_jobs} completed jobs</span>
+                            </div>
+
+                            <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                              {tech.bio || "Professional service provider"}
+                            </p>
+
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-4">
+                                <div className="text-2xl font-bold text-primary">₹{tech.hourly_rate}/hr</div>
+                                {tech.response_time_avg && (
+                                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                                    <Clock className="h-4 w-4" />
+                                    {tech.response_time_avg} min response
+                                  </div>
+                                )}
+                              </div>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  navigate(`/technician/${tech.id}`);
+                                }}
+                              >
+                                View Profile
+                              </Button>
+                            </div>
+                          </div>
+
+                          {formData.technicianId === tech.id && (
+                            <CheckCircle className="h-6 w-6 text-primary flex-shrink-0" />
+                          )}
+                        </div>
+                      </button>
+                    ))}
+
+                    {technicians.length > 5 && (
+                      <Button
+                        variant="outline"
+                        className="w-full"
+                        onClick={() => navigate(`/services/${formData.service}/technicians`)}
+                      >
+                        View All {technicians.length} Technicians
+                      </Button>
+                    )}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            <div className="flex justify-between">
+              <Button onClick={prevStep} variant="outline" size="lg" className="gap-2">
+                <ChevronLeft className="h-4 w-4" /> Back
+              </Button>
+              <Button
+                onClick={nextStep}
+                disabled={!formData.technicianId}
+                size="lg"
+                className="gap-2"
+              >
+                Continue <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* Step 3: Date & Time Selection */}
+        {step === 3 && (
+          <div className="space-y-6 animate-fade-in">
+            {selectedTechnician && (
+              <Card className="bg-muted/30">
+                <CardContent className="pt-6">
+                  <div className="flex items-center gap-4">
+                    <Avatar className="h-12 w-12">
+                      <AvatarImage src={selectedTechnician.profile_picture || undefined} />
+                      <AvatarFallback>
+                        {(selectedTechnician.business_name || "T").charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <p className="text-sm text-muted-foreground">Booking with</p>
+                      <p className="font-bold">{selectedTechnician.business_name || "Professional Technician"}</p>
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setStep(2)}
+                    >
+                      Change
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+            
             <Card>
               <CardHeader>
                 <CardTitle>Choose Date & Time</CardTitle>
@@ -290,8 +537,8 @@ const BookService = () => {
           </div>
         )}
 
-        {/* Step 3: Location & Contact */}
-        {step === 3 && (
+        {/* Step 4: Location & Contact */}
+        {step === 4 && (
           <div className="space-y-6 animate-fade-in">
             <Card>
               <CardHeader>
@@ -406,8 +653,8 @@ const BookService = () => {
           </div>
         )}
 
-        {/* Step 4: Review & Payment */}
-        {step === 4 && (
+        {/* Step 5: Review & Payment */}
+        {step === 5 && (
           <div className="space-y-6 animate-fade-in">
             <Card>
               <CardHeader>
@@ -557,8 +804,8 @@ const BookService = () => {
           </div>
         )}
 
-        {/* Step 5: Confirmation */}
-        {step === 5 && (
+        {/* Step 6: Confirmation */}
+        {step === 6 && (
           <div className="space-y-6 animate-fade-in">
             <Card className="border-primary/50">
               <CardContent className="pt-6">

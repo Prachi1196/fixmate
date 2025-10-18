@@ -134,10 +134,10 @@ const ServicesPage = () => {
                         <p className="text-xl font-bold text-primary">{service.startingPrice}</p>
                       </div>
                       <Button 
-                        onClick={() => navigate('/book-service')}
+                        onClick={() => navigate(`/services/${service.title.toLowerCase().replace(' ', '-')}/technicians`)}
                         className="bg-primary hover:bg-primary/90"
                       >
-                        Book Now
+                        Find Technicians
                       </Button>
                     </div>
                   </Card>

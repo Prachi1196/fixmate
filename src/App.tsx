@@ -14,6 +14,8 @@ import ServicesPage from "./pages/ServicesPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import FeaturesPage from "./pages/FeaturesPage";
 import AboutPage from "./pages/AboutPage";
+import TechnicianListing from "./pages/TechnicianListing";
+import TechnicianProfile from "./pages/TechnicianProfile";
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,8 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:serviceType/technicians" element={<TechnicianListing />} />
+            <Route path="/technician/:technicianId" element={<TechnicianProfile />} />
             <Route path="/how-it-works" element={<HowItWorksPage />} />
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/about" element={<AboutPage />} />
