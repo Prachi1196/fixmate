@@ -14,16 +14,267 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      bookings: {
+        Row: {
+          address: Json
+          created_at: string | null
+          description: string | null
+          estimated_price: number | null
+          final_price: number | null
+          id: string
+          notes: string | null
+          payment_status: string | null
+          scheduled_date: string
+          scheduled_time: string
+          service_type: string
+          status: string | null
+          technician_id: string | null
+          technician_rate: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          address: Json
+          created_at?: string | null
+          description?: string | null
+          estimated_price?: number | null
+          final_price?: number | null
+          id?: string
+          notes?: string | null
+          payment_status?: string | null
+          scheduled_date: string
+          scheduled_time: string
+          service_type: string
+          status?: string | null
+          technician_id?: string | null
+          technician_rate?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          address?: Json
+          created_at?: string | null
+          description?: string | null
+          estimated_price?: number | null
+          final_price?: number | null
+          id?: string
+          notes?: string | null
+          payment_status?: string | null
+          scheduled_date?: string
+          scheduled_time?: string
+          service_type?: string
+          status?: string | null
+          technician_id?: string | null
+          technician_rate?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bookings_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portfolio: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          images: string[] | null
+          project_date: string | null
+          service_type: string
+          technician_id: string
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          images?: string[] | null
+          project_date?: string | null
+          service_type: string
+          technician_id: string
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          images?: string[] | null
+          project_date?: string | null
+          service_type?: string
+          technician_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portfolio_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reviews: {
+        Row: {
+          booking_id: string
+          created_at: string | null
+          helpful_count: number | null
+          id: string
+          rating: number
+          response_from_technician: string | null
+          review_text: string | null
+          technician_id: string
+          user_id: string
+        }
+        Insert: {
+          booking_id: string
+          created_at?: string | null
+          helpful_count?: number | null
+          id?: string
+          rating: number
+          response_from_technician?: string | null
+          review_text?: string | null
+          technician_id: string
+          user_id: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string | null
+          helpful_count?: number | null
+          id?: string
+          rating?: number
+          response_from_technician?: string | null
+          review_text?: string | null
+          technician_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      technicians: {
+        Row: {
+          availability_schedule: Json | null
+          background_check_status: string | null
+          bio: string | null
+          business_name: string | null
+          certifications: string[] | null
+          completed_jobs: number | null
+          created_at: string | null
+          experience_years: number | null
+          hourly_rate: number
+          id: string
+          insurance_verified: boolean | null
+          is_active: boolean | null
+          is_verified: boolean | null
+          profile_picture: string | null
+          rating_average: number | null
+          response_time_avg: number | null
+          service_area_cities: string[] | null
+          service_area_radius_km: number | null
+          services: string[]
+          total_jobs: number | null
+          updated_at: string | null
+          user_id: string
+        }
+        Insert: {
+          availability_schedule?: Json | null
+          background_check_status?: string | null
+          bio?: string | null
+          business_name?: string | null
+          certifications?: string[] | null
+          completed_jobs?: number | null
+          created_at?: string | null
+          experience_years?: number | null
+          hourly_rate: number
+          id?: string
+          insurance_verified?: boolean | null
+          is_active?: boolean | null
+          is_verified?: boolean | null
+          profile_picture?: string | null
+          rating_average?: number | null
+          response_time_avg?: number | null
+          service_area_cities?: string[] | null
+          service_area_radius_km?: number | null
+          services: string[]
+          total_jobs?: number | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          availability_schedule?: Json | null
+          background_check_status?: string | null
+          bio?: string | null
+          business_name?: string | null
+          certifications?: string[] | null
+          completed_jobs?: number | null
+          created_at?: string | null
+          experience_years?: number | null
+          hourly_rate?: number
+          id?: string
+          insurance_verified?: boolean | null
+          is_active?: boolean | null
+          is_verified?: boolean | null
+          profile_picture?: string | null
+          rating_average?: number | null
+          response_time_avg?: number | null
+          service_area_cities?: string[] | null
+          service_area_radius_km?: number | null
+          services?: string[]
+          total_jobs?: number | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user" | "technician"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +401,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user", "technician"],
+    },
   },
 } as const
