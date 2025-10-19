@@ -1,0 +1,1865 @@
+# Document parsed from: technicians_80_demo.docx
+
+## Page 1
+
+Technicians Demo Dataset (80)
+
+Generated demo dataset containing 10 technicians per service category (8 services).
+
+Each entry includes: user_id, display_name, headline, primary service, rating, reviews_count, completed_jobs, hourly_rate_inr, service_locations, packages, availability, and verification badges.
+
+# 1. Priya Sharma
+
+User ID: tech_electrical_001
+
+Headline: Electrical Specialist — 8 yrs experience
+
+Service: Electrical
+
+Rating: 4.7 (135 reviews), Completed jobs: 477
+
+Hourly Rate (INR): 271
+
+Locations: Hadapsar, Hinjewadi, Baner
+
+Languages: Marathi, Telugu
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 2. Ravi Saxena
+
+User ID: tech_electrical_002
+
+Headline: Electrical Specialist — 5 yrs experience
+
+Service: Electrical
+
+Rating: 4.51 (508 reviews), Completed jobs: 795
+
+Hourly Rate (INR): 240
+
+Locations: Hinjewadi, Pimpri, Lonavala
+
+Languages: Marathi, English
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 14:00-18:00
+
+# 3. Pooja Patil
+
+User ID: tech_electrical_003
+
+Headline: Electrical Specialist — 12 yrs experience
+
+### Images from page 1:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_1.jpg` (full page screenshot)
+
+## Page 2
+
+
+# Service: Electrical
+
+Rating: 4.76 (215 reviews), Completed jobs: 568
+
+Hourly Rate (INR): 233
+
+Locations: Shivajinagar, Kondhwa, Nigdi
+
+Languages: Telugu, Tamil
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 4. Kriti Naik
+
+User ID: tech_electrical_004
+
+Headline: Electrical Specialist — 3 yrs experience
+
+Service: Electrical
+
+Rating: 4.92 (450 reviews), Completed jobs: 43
+
+Hourly Rate (INR): 548
+
+Locations: Hadapsar, Hinjewadi, Kharadi
+
+Languages: English, Marathi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: Off; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: Off; Sun: 14:00-18:00
+
+# 5. Varun Kapoor
+
+User ID: tech_electrical_005
+
+Headline: Electrical Specialist — 4 yrs experience
+
+Service: Electrical
+
+Rating: 4.06 (459 reviews), Completed jobs: 1181
+
+Hourly Rate (INR): 240
+
+Locations: Baner, Hinjewadi, Hinjewadi
+
+Languages: English, Telugu
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: Off; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 18:30-20:00
+
+# 6. Kavya Kulkarni
+
+### Images from page 2:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_2.jpg` (full page screenshot)
+
+## Page 3
+
+
+
+# 7. Zoya Malhotra
+
+User ID: tech_electrical_007
+
+Headline: Electrical Specialist — 9 yrs experience
+
+Service: Electrical
+
+Rating: 4.09 (343 reviews), Completed jobs: 1127
+
+Hourly Rate (INR): 207
+
+Locations: Baner, Camp, Wagholi
+
+Languages: English, Tamil
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability:
+
+- Mon: 14:00-18:00, 18:30-20:00
+- Tue: 09:00-12:00
+- Wed: 09:00-12:00, 14:00-18:00
+- Thu: 09:00-12:00, 14:00-18:00
+- Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Sat: Off
+- Sun: 09:00-12:00, 14:00-18:00
+
+# 8. Pranay Chopra
+
+User ID: tech_electrical_008
+
+Headline: Electrical Specialist — 8 yrs experience
+
+Service: Electrical
+
+Rating: 4.15 (501 reviews), Completed jobs: 1060
+
+Hourly Rate (INR): 241
+
+Locations: Wagholi, Baner, Kondhwa
+
+Languages: English, Telugu
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability:
+
+- Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Tue: 09:00-12:00, 14:00-18:00
+- Wed: 09:00-12:00, 14:00-18:00
+- Thu: 09:00-12:00, 14:00-18:00
+- Fri: 09:00-12:00
+- Sat: 09:00-12:00, 14:00-18:00
+- Sun: Off
+
+
+
+### Images from page 3:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_3.jpg` (full page screenshot)
+
+## Page 4
+
+
+
+# 9. Sanjay Rao
+
+User ID: tech_electrical_009
+
+Headline: Electrical Specialist — 9 yrs experience
+
+Service: Electrical
+
+Rating: 4.48 (77 reviews), Completed jobs: 734
+
+Hourly Rate (INR): 235
+
+Locations: Camp, Lonavala, Pimpri
+
+Languages: Tamil, Marathi
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 18:30-20:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 10. Manish Kulkarni
+
+User ID: tech_electrical_010
+
+Headline: Electrical Specialist — 4 yrs experience
+
+Service: Electrical
+
+Rating: 4.6 (434 reviews), Completed jobs: 586
+
+Hourly Rate (INR): 222
+
+Locations: Pune, Nigdi, Hinjewadi
+
+Languages: Telugu, Hindi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sun: 09:00-12:00
+
+# 11. Maya Desai
+
+User ID: tech_plumbing_001
+
+Headline: Plumbing Specialist — 8 yrs experience
+
+Service: Plumbing
+
+Rating: 4.93 (425 reviews), Completed jobs: 382
+
+Hourly Rate (INR): 691
+
+Locations: Aundh, Pune, Wagholi
+
+Languages: Telugu, Marathi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+
+
+### Images from page 4:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_4.jpg` (full page screenshot)
+
+## Page 5
+
+
+
+# 12. Sneha Verma
+
+User ID: tech_plumbing_002
+
+Headline: Plumbing Specialist — 8 yrs experience
+
+Service: Plumbing
+
+Rating: 4.83 (143 reviews), Completed jobs: 385
+
+Hourly Rate (INR): 537
+
+Locations: Kharadi, Kothrud, Hadapsar
+
+Languages: English, Marathi
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 18:30-20:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 14:00-18:00
+
+# 13. Pranay Mehta
+
+User ID: tech_plumbing_003
+
+Headline: Plumbing Specialist — 8 yrs experience
+
+Service: Plumbing
+
+Rating: 4.63 (177 reviews), Completed jobs: 844
+
+Hourly Rate (INR): 596
+
+Locations: Pimpri, Hinjewadi, Hinjewadi
+
+Languages: Hindi, Marathi
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 14. Pooja Rao
+
+User ID: tech_plumbing_004
+
+Headline: Plumbing Specialist — 12 yrs experience
+
+Service: Plumbing
+
+Rating: 4.14 (33 reviews), Completed jobs: 521
+
+Hourly Rate (INR): 483
+
+Locations: Hinjewadi, Baner, Kondhwa
+
+Languages: Tamil, Telugu
+
+
+
+### Images from page 5:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_5.jpg` (full page screenshot)
+
+## Page 6
+
+
+
+# 15. Rakesh Saxena
+
+User ID: tech_plumbing_005
+
+Headline: Plumbing Specialist — 9 yrs experience
+
+Service: Plumbing
+
+Rating: 4.85 (390 reviews), Completed jobs: 992
+
+Hourly Rate (INR): 470
+
+Locations: Kharadi, Camp, Hinjewadi
+
+Languages: Telugu, Tamil
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 14:00-18:00
+
+# 16. Gaurav Sharma
+
+User ID: tech_plumbing_006
+
+Headline: Plumbing Specialist — 5 yrs experience
+
+Service: Plumbing
+
+Rating: 4.9 (162 reviews), Completed jobs: 818
+
+Hourly Rate (INR): 676
+
+Locations: Aundh, Hinjewadi, Kondhwa
+
+Languages: Tamil, Marathi
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: Off; Thu: 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 17. Kavya Bhosale
+
+User ID: tech_plumbing_007
+
+Headline: Plumbing Specialist — 2 yrs experience
+
+Service: Plumbing
+
+Rating: 4.26 (497 reviews), Completed jobs: 883
+
+Hourly Rate (INR): 369
+
+Locations: Baner, Hinjewadi, Pune
+
+
+
+### Images from page 6:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_6.jpg` (full page screenshot)
+
+## Page 7
+
+
+
+# 18. Vikram Gandhi
+
+User ID: tech_plumbing_008
+
+Headline: Plumbing Specialist — 11 yrs experience
+
+Service: Plumbing
+
+Rating: 4.02 (169 reviews), Completed jobs: 1199
+
+Hourly Rate (INR): 586
+
+Locations: Wakad, Hinjewadi, Shivajinagar
+
+Languages: Hindi, Tamil
+
+Badges: id_verified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 18:30-20:00; Sat: 14:00-18:00; Sun: Off
+
+# 19. Ankit Chopra
+
+User ID: tech_plumbing_009
+
+Headline: Plumbing Specialist — 11 yrs experience
+
+Service: Plumbing
+
+Rating: 4.92 (148 reviews), Completed jobs: 1281
+
+Hourly Rate (INR): 653
+
+Locations: Hinjewadi, Hinjewadi, Kondhwa
+
+Languages: English, Hindi
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 20. Yash Iyer
+
+User ID: tech_plumbing_010
+
+Headline: Plumbing Specialist — 6 yrs experience
+
+Service: Plumbing
+
+Rating: 4.53 (133 reviews), Completed jobs: 1434
+
+
+
+### Images from page 7:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_7.jpg` (full page screenshot)
+
+## Page 8
+
+
+# 21. Vikram Rao
+
+User ID: tech_computer_repair_001
+
+Headline: Computer Repair Specialist — 2 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.28 (194 reviews), Completed jobs: 387
+
+Hourly Rate (INR): 589
+
+Locations: Pune, Hinjewadi, Hinjewadi
+
+Languages: Telugu, Marathi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 22. Neha Kapoor
+
+User ID: tech_computer_repair_002
+
+Headline: Computer Repair Specialist — 6 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.11 (401 reviews), Completed jobs: 872
+
+Hourly Rate (INR): 511
+
+Locations: Kondhwa, Wakad, Kondhwa
+
+Languages: English, Hindi
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 23. Ishan Gandhi
+
+
+
+### Images from page 8:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_8.jpg` (full page screenshot)
+
+## Page 9
+
+
+
+# Computer Repair Specialists
+
+# 24. Akash Gandhi
+
+User ID: tech_computer_repair_004
+
+Headline: Computer Repair Specialist — 11 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.04 (397 reviews), Completed jobs: 378
+
+Hourly Rate (INR): 761
+
+Locations: Kondhwa, Kondhwa, Kharadi
+
+Languages: English, Tamil
+
+Badges: id_verified, certified
+
+Gig: None
+
+Availability: Mon: 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 18:30-20:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 09:00-12:00
+
+# 25. Yash Patil
+
+User ID: tech_computer_repair_005
+
+Headline: Computer Repair Specialist — 10 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.18 (195 reviews), Completed jobs: 1295
+
+Hourly Rate (INR): 790
+
+Locations: Kondhwa, Kothrud, Shivajinagar
+
+Languages: Tamil, Telugu
+
+Badges: id_verified, insured
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 18:30-20:00; Fri: 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 14:00-18:00
+
+
+
+### Images from page 9:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_9.jpg` (full page screenshot)
+
+## Page 10
+
+
+
+# 26. Gaurav Kapoor
+
+User ID: tech_computer_repair_006
+
+Headline: Computer Repair Specialist — 6 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.43 (84 reviews), Completed jobs: 805
+
+Hourly Rate (INR): 475
+
+Locations: Hinjewadi, Kondhwa, Hinjewadi
+
+Languages: Tamil, Hindi
+
+Badges: id_verified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00
+
+# 27. Divya Iyer
+
+User ID: tech_computer_repair_007
+
+Headline: Computer Repair Specialist — 10 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.67 (425 reviews), Completed jobs: 800
+
+Hourly Rate (INR): 675
+
+Locations: Hinjewadi, Hinjewadi, Kothrud
+
+Languages: Tamil, English
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 28. Neel Kulkarni
+
+User ID: tech_computer_repair_008
+
+Headline: Computer Repair Specialist — 9 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.22 (360 reviews), Completed jobs: 608
+
+Hourly Rate (INR): 512
+
+Locations: Baner, Aundh, Hadapsar
+
+Languages: English, Tamil
+
+Badges: id_verified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 18:30-20:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+
+
+### Images from page 10:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_10.jpg` (full page screenshot)
+
+## Page 11
+
+
+
+# 29. Ritu Malhotra
+
+User ID: tech_computer_repair_009
+
+Headline: Computer Repair Specialist — 5 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.15 (236 reviews), Completed jobs: 727
+
+Hourly Rate (INR): 586
+
+Locations: Aundh, Kharadi, Kondhwa
+
+Languages: Marathi, Hindi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 09:00-12:00; Fri: Off; Sat: Off; Sun: Off
+
+# 30. Rohit Joshi
+
+User ID: tech_computer_repair_010
+
+Headline: Computer Repair Specialist — 2 yrs experience
+
+Service: Computer Repair
+
+Rating: 4.24 (396 reviews), Completed jobs: 1496
+
+Hourly Rate (INR): 420
+
+Locations: Hadapsar, Kothrud, Pimpri
+
+Languages: Hindi, Telugu
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 31. Tarun Malhotra
+
+User ID: tech_ac_service_001
+
+Headline: AC Service Specialist — 7 yrs experience
+
+Service: AC Service
+
+Rating: 4.35 (414 reviews), Completed jobs: 828
+
+Hourly Rate (INR): 494
+
+Locations: Kharadi, Hinjewadi, Hadapsar
+
+Languages: Tamil, English
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 14:00-18:00; Sat: Off; Sun: 09:00-12:00
+
+
+
+### Images from page 11:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_11.jpg` (full page screenshot)
+
+## Page 12
+
+
+# 32. Vikram Kapoor
+
+User ID: tech_ac_service_002
+
+Headline: AC Service Specialist — 4 yrs experience
+
+Service: AC Service
+
+Rating: 4.84 (79 reviews), Completed jobs: 815
+
+Hourly Rate (INR): 944
+
+Locations: Lonavala, Hinjewadi, Aundh
+
+Languages: English, Hindi
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: Off
+
+# 33. Kriti Sharma
+
+User ID: tech_ac_service_003
+
+Headline: AC Service Specialist — 5 yrs experience
+
+Service: AC Service
+
+Rating: 4.05 (180 reviews), Completed jobs: 518
+
+Hourly Rate (INR): 608
+
+Locations: Kondhwa, Shivajinagar, Baner
+
+Languages: Telugu, English
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 09:00-12:00, 14:00-18:00, 18:30-20:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 34. Karan Iyer
+
+User ID: tech_ac_service_004
+
+Headline: AC Service Specialist — 11 yrs experience
+
+Service: AC Service
+
+Rating: 4.43 (195 reviews), Completed jobs: 1071
+
+Hourly Rate (INR): 1087
+
+Locations: Hadapsar, Kondhwa, Kondhwa
+
+Languages: English, Telugu
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 14:00-18:00
+
+
+
+### Images from page 12:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_12.jpg` (full page screenshot)
+
+## Page 13
+
+
+
+# 35. Rakesh Rao
+
+User ID: tech_ac_service_005
+
+Headline: AC Service Specialist — 3 yrs experience
+
+Service: AC Service
+
+Rating: 4.41 (464 reviews), Completed jobs: 487
+
+Hourly Rate (INR): 903
+
+Locations: Nigdi, Kondhwa, Wakad
+
+Languages: Marathi, Telugu
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00; Sun: 14:00-18:00
+
+# 36. Pranay Rao
+
+User ID: tech_ac_service_006
+
+Headline: AC Service Specialist — 3 yrs experience
+
+Service: AC Service
+
+Rating: 4.15 (256 reviews), Completed jobs: 479
+
+Hourly Rate (INR): 1347
+
+Locations: Hadapsar, Lonavala, Hinjewadi
+
+Languages: Hindi, English
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 37. Neha Chopra
+
+User ID: tech_ac_service_007
+
+Headline: AC Service Specialist — 11 yrs experience
+
+Service: AC Service
+
+Rating: 4.2 (224 reviews), Completed jobs: 949
+
+Hourly Rate (INR): 829
+
+Locations: Wagholi, Lonavala, Pimpri
+
+Languages: English, Hindi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+
+
+### Images from page 13:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_13.jpg` (full page screenshot)
+
+## Page 14
+
+
+
+# 38. Varun Rao
+
+User ID: tech_ac_service_008
+
+Headline: AC Service Specialist — 8 yrs experience
+
+Service: AC Service
+
+Rating: 4.73 (401 reviews), Completed jobs: 543
+
+Hourly Rate (INR): 776
+
+Locations: Nigdi, Hadapsar, Pune
+
+Languages: English, Tamil
+
+Badges: id_verified, top_rated
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00
+
+# 39. Meera Gandhi
+
+User ID: tech_ac_service_009
+
+Headline: AC Service Specialist — 4 yrs experience
+
+Service: AC Service
+
+Rating: 4.38 (50 reviews), Completed jobs: 830
+
+Hourly Rate (INR): 1371
+
+Locations: Pimpri, Nigdi, Camp
+
+Languages: Telugu, Marathi
+
+Badges: id_verified, insured
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 40. Divya Singh
+
+User ID: tech_ac_service_010
+
+Headline: AC Service Specialist — 10 yrs experience
+
+Service: AC Service
+
+Rating: 4.42 (250 reviews), Completed jobs: 925
+
+Hourly Rate (INR): 1126
+
+Locations: Pimpri, Kharadi, Kothrud
+
+
+
+### Images from page 14:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_14.jpg` (full page screenshot)
+
+## Page 15
+
+
+# Vehicle Repair Specialists
+
+# 41. Pranay Desai
+
+User ID: tech_vehicle_repair_001
+
+Headline: Vehicle Repair Specialist — 7 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.04 (372 reviews), Completed jobs: 916
+
+Hourly Rate (INR): 769
+
+Locations: Kondhwa, Hinjewadi, Wagholi
+
+Languages: Tamil, Hindi
+
+Badges: id_verified, insured
+
+Gig: None
+
+Availability:
+
+- Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Tue: 09:00-12:00, 14:00-18:00
+- Wed: 09:00-12:00, 14:00-18:00
+- Thu: 09:00-12:00
+- Fri: 09:00-12:00, 14:00-18:00
+- Sat: Off
+- Sun: 14:00-18:00
+
+# 42. Kriti Kulkarni
+
+User ID: tech_vehicle_repair_002
+
+Headline: Vehicle Repair Specialist — 10 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.29 (202 reviews), Completed jobs: 1337
+
+Hourly Rate (INR): 656
+
+Locations: Hinjewadi, Kondhwa, Baner
+
+Languages: Telugu, Hindi
+
+Badges: id_verified, top_rated
+
+Gig: None
+
+Availability:
+
+- Mon: 09:00-12:00, 14:00-18:00
+- Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Wed: 09:00-12:00, 18:30-20:00
+- Thu: 09:00-12:00
+- Fri: 09:00-12:00, 14:00-18:00
+- Sat: Off
+- Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 43. Zoya Patil
+
+User ID: tech_vehicle_repair_003
+
+Headline: Vehicle Repair Specialist — 10 yrs experience
+
+### Images from page 15:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_15.jpg` (full page screenshot)
+
+## Page 16
+
+
+# Service: Vehicle Repair
+
+Rating: 4.39 (356 reviews), Completed jobs: 1493
+
+Hourly Rate (INR): 563
+
+Locations: Kondhwa, Pimpri, Hinjewadi
+
+Languages: Telugu, English
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00
+
+# 44. Ritu Kulkarni
+
+User ID: tech_vehicle_repair_004
+
+Headline: Vehicle Repair Specialist — 9 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.72 (149 reviews), Completed jobs: 940
+
+Hourly Rate (INR): 845
+
+Locations: Hinjewadi, Aundh, Baner
+
+Languages: English, Telugu
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 14:00-18:00, 18:30-20:00; Wed: Off; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 45. Ishan Rao
+
+User ID: tech_vehicle_repair_005
+
+Headline: Vehicle Repair Specialist — 6 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.79 (290 reviews), Completed jobs: 1266
+
+Hourly Rate (INR): 860
+
+Locations: Aundh, Hadapsar, Pimpri
+
+Languages: Telugu, English
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 46. Rhea Iyer
+
+### Images from page 16:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_16.jpg` (full page screenshot)
+
+## Page 17
+
+
+# Vehicle Repair Specialists
+
+# 47. Varun Chopra
+
+User ID: tech_vehicle_repair_007
+
+Headline: Vehicle Repair Specialist — 7 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.38 (427 reviews), Completed jobs: 1132
+
+Hourly Rate (INR): 804
+
+Locations: Kharadi, Kothrud, Shivajinagar
+
+Languages: Marathi, Tamil
+
+Badges: id_verified, insured
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 18:30-20:00; Sat: 09:00-12:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 48. Kriti Kumar
+
+User ID: tech_vehicle_repair_008
+
+Headline: Vehicle Repair Specialist — 12 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.16 (237 reviews), Completed jobs: 739
+
+Hourly Rate (INR): 777
+
+Locations: Kothrud, Lonavala, Aundh
+
+Languages: Tamil, English
+
+Badges: id_verified, insured
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+
+
+### Images from page 17:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_17.jpg` (full page screenshot)
+
+## Page 18
+
+
+
+# 49. Pranav Singh
+
+User ID: tech_vehicle_repair_009
+
+Headline: Vehicle Repair Specialist — 9 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.5 (213 reviews), Completed jobs: 663
+
+Hourly Rate (INR): 605
+
+Locations: Camp, Hadapsar, Pune
+
+Languages: Telugu, Marathi
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sun: Off
+
+# 50. Varun Desai
+
+User ID: tech_vehicle_repair_010
+
+Headline: Vehicle Repair Specialist — 5 yrs experience
+
+Service: Vehicle Repair
+
+Rating: 4.68 (484 reviews), Completed jobs: 1454
+
+Hourly Rate (INR): 498
+
+Locations: Lonavala, Kondhwa, Camp
+
+Languages: Marathi, Hindi
+
+Badges: id_verified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00
+
+# 51. Rakesh Gandhi
+
+User ID: tech_home_renovation_001
+
+Headline: Home Renovation Specialist — 4 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.17 (504 reviews), Completed jobs: 284
+
+Hourly Rate (INR): 6744
+
+Locations: Kondhwa, Kothrud, Hadapsar
+
+Languages: Marathi, English
+
+• Gig: None
+
+
+
+### Images from page 18:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_18.jpg` (full page screenshot)
+
+## Page 19
+
+
+
+# 52. Sneha Kulkarni
+
+User ID: tech_home_renovation_002
+
+Headline: Home Renovation Specialist — 12 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.04 (338 reviews), Completed jobs: 1201
+
+Hourly Rate (INR): 5368
+
+Locations: Shivajinagar, Kondhwa, Aundh
+
+Languages: Tamil, English
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 18:30-20:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 53. Akash Saxena
+
+User ID: tech_home_renovation_003
+
+Headline: Home Renovation Specialist — 7 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.24 (59 reviews), Completed jobs: 123
+
+Hourly Rate (INR): 5577
+
+Locations: Wakad, Aundh, Camp
+
+Languages: English, Tamil
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00, 18:30-20:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 54. Suresh Naik
+
+User ID: tech_home_renovation_004
+
+Headline: Home Renovation Specialist — 10 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.69 (401 reviews), Completed jobs: 845
+
+Hourly Rate (INR): 6197
+
+Locations: Kothrud, Wakad, Hinjewadi
+
+
+
+### Images from page 19:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_19.jpg` (full page screenshot)
+
+## Page 20
+
+
+
+# 55. Kriti Saxena
+
+User ID: tech_home_renovation_005
+
+Headline: Home Renovation Specialist — 11 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.14 (467 reviews), Completed jobs: 1075
+
+Hourly Rate (INR): 4345
+
+Locations: Nigdi, Hinjewadi, Wagholi
+
+Languages: Hindi, Tamil
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00; Sat: Off; Sun: 09:00-12:00
+
+# 56. Aarav Kapoor
+
+User ID: tech_home_renovation_006
+
+Headline: Home Renovation Specialist — 8 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.03 (495 reviews), Completed jobs: 1454
+
+Hourly Rate (INR): 4100
+
+Locations: Shivajinagar, Pune, Kondhwa
+
+Languages: Marathi, Tamil
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00; Sun: Off
+
+# 57. Rohit Kapoor
+
+User ID: tech_home_renovation_007
+
+Headline: Home Renovation Specialist — 9 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.27 (162 reviews), Completed jobs: 480
+
+Hourly Rate (INR): 5638
+
+
+
+### Images from page 20:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_20.jpg` (full page screenshot)
+
+## Page 21
+
+
+
+# 58. Maya Patil
+
+User ID: tech_home_renovation_008
+
+Headline: Home Renovation Specialist — 7 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.64 (281 reviews), Completed jobs: 482
+
+Hourly Rate (INR): 8426
+
+Locations: Camp, Kothrud, Hadapsar
+
+Languages: Hindi, English
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 14:00-18:00; Fri: 14:00-18:00; Sat: 09:00-12:00; Sun: 14:00-18:00
+
+# 59. Tarun Iyer
+
+User ID: tech_home_renovation_009
+
+Headline: Home Renovation Specialist — 6 yrs experience
+
+Service: Home Renovation
+
+Rating: 4.18 (393 reviews), Completed jobs: 612
+
+Hourly Rate (INR): 3506
+
+Locations: Pune, Pimpri, Hadapsar
+
+Languages: English, Hindi
+
+Badges: id_verified, insured
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 18:30-20:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 60. Suresh Iyer
+
+User ID: tech_home_renovation_010
+
+Headline: Home Renovation Specialist — 7 yrs experience
+
+Service: Home Renovation
+
+
+
+### Images from page 21:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_21.jpg` (full page screenshot)
+
+## Page 22
+
+
+# 61. Maya Joshi
+
+User ID: tech_appliance_fix_001
+
+Headline: Appliance Fix Specialist — 3 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.83 (51 reviews), Completed jobs: 1096
+
+Hourly Rate (INR): 737
+
+Locations: Kondhwa, Lonavala, Baner
+
+Languages: English, Telugu
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00, 18:30-20:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00, 18:30-20:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 62. Meera Joshi
+
+User ID: tech_appliance_fix_002
+
+Headline: Appliance Fix Specialist — 4 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.67 (287 reviews), Completed jobs: 143
+
+Hourly Rate (INR): 350
+
+Locations: Hinjewadi, Kothrud, Pimpri
+
+Languages: Telugu, Tamil
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 14:00-18:00; Tue: 14:00-18:00; Wed: 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 63. Sanjay Bhosale
+
+User ID: tech_appliance_fix_003
+
+
+
+### Images from page 22:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_22.jpg` (full page screenshot)
+
+## Page 23
+
+
+Appliance Fix Specialists
+
+# 64. Varun Singh
+
+User ID: tech_appliance_fix_004
+
+Headline: Appliance Fix Specialist — 11 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.94 (276 reviews), Completed jobs: 472
+
+Hourly Rate (INR): 703
+
+Locations: Pimpri, Kharadi, Kothrud
+
+Languages: Tamil, Hindi
+
+Gig: None
+
+Availability:
+
+| Mon | 09:00-12:00 | 14:00-18:00 | 18:30-20:00 |
+| --- | ----------- | ----------- | ----------- |
+| Tue | 09:00-12:00 | 14:00-18:00 |             |
+| Wed | 09:00-12:00 | 14:00-18:00 |             |
+| Thu | 09:00-12:00 | 14:00-18:00 |             |
+| Fri | 09:00-12:00 | 14:00-18:00 |             |
+| Sat | 09:00-12:00 | 14:00-18:00 | 18:30-20:00 |
+| Sun | 09:00-12:00 | 14:00-18:00 |             |
+
+# 65. Zoya Joshi
+
+User ID: tech_appliance_fix_005
+
+Headline: Appliance Fix Specialist — 5 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.09 (380 reviews), Completed jobs: 410
+
+Hourly Rate (INR): 332
+
+Locations: Kharadi, Wakad, Kothrud
+
+Languages: Marathi, Tamil
+
+Badges: id_verified
+
+Gig: None
+
+Availability:
+
+| Mon | 09:00-12:00 | 14:00-18:00 |
+| --- | ----------- | ----------- |
+| Tue |             | 14:00-18:00 |
+| Wed | 09:00-12:00 | 14:00-18:00 |
+| Thu | 09:00-12:00 |             |
+| Fri | 09:00-12:00 |             |
+| Sat | 09:00-12:00 | 14:00-18:00 |
+| Sun | 09:00-12:00 | 14:00-18:00 |
+
+End of Appliance Fix Specialists
+
+
+### Images from page 23:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_23.jpg` (full page screenshot)
+
+## Page 24
+
+
+
+# 66. Ira Verma
+
+User ID: tech_appliance_fix_006
+
+Headline: Appliance Fix Specialist — 2 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.76 (379 reviews), Completed jobs: 981
+
+Hourly Rate (INR): 607
+
+Locations: Shivajinagar, Lonavala, Nigdi
+
+Languages: Tamil, Hindi
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 67. Sanjay Patil
+
+User ID: tech_appliance_fix_007
+
+Headline: Appliance Fix Specialist — 3 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.5 (439 reviews), Completed jobs: 172
+
+Hourly Rate (INR): 329
+
+Locations: Pune, Aundh, Hinjewadi
+
+Languages: English, Telugu
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 14:00-18:00; Sat: 09:00-12:00; Sun: Off
+
+# 68. Kriti Singh
+
+User ID: tech_appliance_fix_008
+
+Headline: Appliance Fix Specialist — 7 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.23 (327 reviews), Completed jobs: 1098
+
+Hourly Rate (INR): 538
+
+Locations: Lonavala, Kharadi, Wakad
+
+Languages: Hindi, Telugu
+
+Badges: id_verified
+
+• Gig: None
+
+
+
+### Images from page 24:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_24.jpg` (full page screenshot)
+
+## Page 25
+
+
+
+# 69. Pranav Iyer
+
+User ID: tech_appliance_fix_009
+
+Headline: Appliance Fix Specialist — 7 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.26 (483 reviews), Completed jobs: 172
+
+Hourly Rate (INR): 567
+
+Locations: Hinjewadi, Kondhwa, Kothrud
+
+Languages: Telugu, Tamil
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 14:00-18:00; Wed: 09:00-12:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sat: 09:00-12:00, 14:00-18:00, 18:30-20:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 70. Divya Sharma
+
+User ID: tech_appliance_fix_010
+
+Headline: Appliance Fix Specialist — 8 yrs experience
+
+Service: Appliance Fix
+
+Rating: 4.6 (411 reviews), Completed jobs: 942
+
+Hourly Rate (INR): 782
+
+Locations: Camp, Lonavala, Hinjewadi
+
+Languages: English, Marathi
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 18:30-20:00; Thu: 09:00-12:00, 14:00-18:00, 18:30-20:00; Fri: 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+# 71. Rakesh Kulkarni
+
+User ID: tech_mobile_repair_001
+
+Headline: Mobile Repair Specialist — 8 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.57 (411 reviews), Completed jobs: 684
+
+Hourly Rate (INR): 682
+
+
+
+### Images from page 25:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_25.jpg` (full page screenshot)
+
+## Page 26
+
+
+
+# 72. Kavya Saxena
+
+User ID: tech_mobile_repair_002
+
+Headline: Mobile Repair Specialist — 5 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.32 (427 reviews), Completed jobs: 1353
+
+Hourly Rate (INR): 544
+
+Locations: Hinjewadi, Pimpri, Nigdi
+
+Languages: Tamil, Marathi
+
+• Gig: None
+
+Availability:
+
+- Mon: 14:00-18:00
+- Tue: 09:00-12:00, 14:00-18:00
+- Wed: 09:00-12:00
+- Thu: 09:00-12:00, 14:00-18:00
+- Fri: 09:00-12:00, 14:00-18:00
+- Sat: Off
+- Sun: 14:00-18:00
+
+# 73. Karan Kumar
+
+User ID: tech_mobile_repair_003
+
+Headline: Mobile Repair Specialist — 8 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.64 (81 reviews), Completed jobs: 1317
+
+Hourly Rate (INR): 395
+
+Locations: Camp, Kharadi, Hinjewadi
+
+Languages: Tamil, Marathi
+
+Badges: id_verified, top_rated
+
+• Gig: None
+
+Availability:
+
+- Mon: 09:00-12:00, 14:00-18:00
+- Tue: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Wed: Off
+- Thu: 09:00-12:00, 18:30-20:00
+- Fri: 09:00-12:00, 14:00-18:00, 18:30-20:00
+- Sat: Off
+- Sun: 09:00-12:00, 14:00-18:00
+
+# 74. Meera Verma
+
+User ID: tech_mobile_repair_004
+
+Headline: Mobile Repair Specialist — 7 yrs experience
+
+Service: Mobile Repair
+
+
+
+### Images from page 26:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_26.jpg` (full page screenshot)
+
+## Page 27
+
+
+
+# 75. Deepak Kapoor
+
+User ID: tech_mobile_repair_005
+
+Headline: Mobile Repair Specialist — 8 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.49 (292 reviews), Completed jobs: 347
+
+Hourly Rate (INR): 409
+
+Locations: Hinjewadi, Aundh, Kondhwa
+
+Languages: Tamil, Telugu
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00
+
+# 76. Arjun Verma
+
+User ID: tech_mobile_repair_006
+
+Headline: Mobile Repair Specialist — 7 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.33 (442 reviews), Completed jobs: 957
+
+Hourly Rate (INR): 556
+
+Locations: Wagholi, Pimpri, Baner
+
+Languages: English, Tamil
+
+Badges: id_verified, certified
+
+• Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 09:00-12:00, 14:00-18:00; Thu: 09:00-12:00; Fri: 09:00-12:00, 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: Off
+
+# 77. Suresh Rao
+
+
+
+### Images from page 27:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_27.jpg` (full page screenshot)
+
+## Page 28
+
+
+
+# 78. Ishan Joshi
+
+User ID: tech_mobile_repair_008
+
+Headline: Mobile Repair Specialist — 7 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.82 (54 reviews), Completed jobs: 919
+
+Hourly Rate (INR): 683
+
+Locations: Hadapsar, Camp, Shivajinagar
+
+Languages: Hindi, Telugu
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00; Wed: 09:00-12:00, 14:00-18:00, 18:30-20:00; Thu: 14:00-18:00; Fri: 14:00-18:00; Sat: 09:00-12:00, 14:00-18:00; Sun: 09:00-12:00, 14:00-18:00
+
+# 79. Maya Singh
+
+User ID: tech_mobile_repair_009
+
+Headline: Mobile Repair Specialist — 12 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.68 (434 reviews), Completed jobs: 526
+
+Hourly Rate (INR): 629
+
+Locations: Wakad, Hinjewadi, Hinjewadi
+
+Languages: Telugu, Tamil
+
+Gig: None
+
+Availability: Mon: 09:00-12:00, 14:00-18:00; Tue: 09:00-12:00, 14:00-18:00; Wed: 14:00-18:00; Thu: 09:00-12:00, 14:00-18:00; Fri: 09:00-12:00; Sat: Off; Sun: 09:00-12:00, 14:00-18:00, 18:30-20:00
+
+
+
+### Images from page 28:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_28.jpg` (full page screenshot)
+
+## Page 29
+
+# 80. Rahul Kumar
+
+User ID: tech_mobile_repair_010
+
+Headline: Mobile Repair Specialist — 4 yrs experience
+
+Service: Mobile Repair
+
+Rating: 4.78 (263 reviews), Completed jobs: 569
+
+Hourly Rate (INR): 405
+
+Locations: Pimpri, Nigdi, Hinjewadi
+
+Languages: Marathi, Telugu
+
+Gig: None
+
+Availability:
+
+| Day | Time                     |
+| --- | ------------------------ |
+| Mon | 09:00-12:00, 18:30-20:00 |
+| Tue | 09:00-12:00, 18:30-20:00 |
+| Wed | 14:00-18:00              |
+| Thu | 14:00-18:00              |
+| Fri | Off                      |
+| Sat | Off                      |
+| Sun | 09:00-12:00, 18:30-20:00 |
+
+
+### Images from page 29:
+- `parsed-documents://20251019-143456-940669/technicians_80_demo.docx/images/page_29.jpg` (full page screenshot)
+All extracted images are available in the virtual parsed-documents:// namespace. You can read them using the regular file tools. If you need to use these images in the project (e.g., display them on a website), you MUST copy them to the project directory first.
