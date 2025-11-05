@@ -74,10 +74,7 @@ const BookService = () => {
     phone: "",
     email: "",
     createAccount: false,
-    paymentMethod: "",
-    cardNumber: "",
-    cardExpiry: "",
-    cardCVV: "",
+    paymentMethod: "Pay After Service",
     termsAgreed: false,
   });
   const [isLoading, setIsLoading] = useState(false);
@@ -711,66 +708,23 @@ const BookService = () => {
                 {/* Payment Method */}
                 <div className="space-y-4">
                   <Label>Payment Method</Label>
-                  <div className="grid gap-3">
-                    {["Credit Card", "Debit Card", "Pay After Service"].map((method) => (
-                      <button
-                        key={method}
-                        onClick={() => updateFormData("paymentMethod", method)}
-                        className={cn(
-                          "p-4 rounded-lg border transition-all text-left flex items-center gap-3",
-                          formData.paymentMethod === method
-                            ? "border-primary bg-primary/10"
-                            : "border-border hover:border-primary/50"
-                        )}
-                      >
-                        <div className={cn(
-                          "w-5 h-5 rounded-full border-2 flex items-center justify-center",
-                          formData.paymentMethod === method ? "border-primary" : "border-border"
-                        )}>
-                          {formData.paymentMethod === method && (
-                            <div className="w-3 h-3 rounded-full bg-primary" />
-                          )}
-                        </div>
-                        <span className="font-medium">{method}</span>
-                      </button>
-                    ))}
+                  <div className="p-4 rounded-lg border border-primary bg-primary/10">
+                    <div className="flex items-center gap-3">
+                      <div className="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
+                        <div className="w-3 h-3 rounded-full bg-primary" />
+                      </div>
+                      <div>
+                        <p className="font-medium">Pay After Service</p>
+                        <p className="text-sm text-muted-foreground">Payment will be collected after service completion</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                    <p className="text-sm text-muted-foreground">
+                      💳 <strong>Secure Payment:</strong> Payment processing will be integrated with a PCI-compliant gateway (Stripe/Razorpay) in the next update. For now, payment is collected after service completion.
+                    </p>
                   </div>
                 </div>
-
-                {/* Card Details */}
-                {(formData.paymentMethod === "Credit Card" || formData.paymentMethod === "Debit Card") && (
-                  <div className="space-y-4 animate-fade-in">
-                    <div className="space-y-2">
-                      <Label htmlFor="cardNumber">Card Number</Label>
-                      <Input
-                        id="cardNumber"
-                        placeholder="1234 5678 9012 3456"
-                        value={formData.cardNumber}
-                        onChange={(e) => updateFormData("cardNumber", e.target.value)}
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="cardExpiry">Expiry Date</Label>
-                        <Input
-                          id="cardExpiry"
-                          placeholder="MM/YY"
-                          value={formData.cardExpiry}
-                          onChange={(e) => updateFormData("cardExpiry", e.target.value)}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="cardCVV">CVV</Label>
-                        <Input
-                          id="cardCVV"
-                          placeholder="123"
-                          value={formData.cardCVV}
-                          onChange={(e) => updateFormData("cardCVV", e.target.value)}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                )}
 
                 {/* Terms */}
                 <div className="flex items-start gap-2">
@@ -794,7 +748,7 @@ const BookService = () => {
               </Button>
               <Button
                 onClick={handleConfirmBooking}
-                disabled={!formData.paymentMethod || !formData.termsAgreed || isLoading}
+                disabled={!formData.termsAgreed || isLoading}
                 size="lg"
                 className="gap-2"
               >
