@@ -81,6 +81,9 @@ const Navbar = () => {
             <Button variant="ghost" onClick={() => navigate('/auth')}>
               Sign In
             </Button>
+            <Button variant="outline" onClick={() => navigate('/join-technician')}>
+              Join as Technician
+            </Button>
             <Link to="/book-service">
               <Button variant="gradient">
                 Get Started
@@ -128,6 +131,9 @@ const Navbar = () => {
             <div className="flex flex-col gap-2 pt-4">
               <Button variant="ghost" className="w-full" onClick={() => { navigate('/auth'); setIsOpen(false); }}>
                 Sign In
+              </Button>
+              <Button variant="outline" className="w-full" onClick={() => { navigate('/join-technician'); setIsOpen(false); }}>
+                Join as Technician
               </Button>
               <Link to="/book-service" className="w-full" onClick={() => setIsOpen(false)}>
                 <Button variant="gradient" className="w-full">

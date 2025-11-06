@@ -16,6 +16,7 @@ import FeaturesPage from "./pages/FeaturesPage";
 import AboutPage from "./pages/AboutPage";
 import TechnicianListing from "./pages/TechnicianListing";
 import TechnicianProfile from "./pages/TechnicianProfile";
+import JoinTechnician from "./pages/JoinTechnician";
 
 const queryClient = new QueryClient();
 
@@ -35,13 +36,14 @@ const App = () => (
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/auth" element={<Auth />} />
-            <Route 
-              path="/dashboard" 
+            <Route path="/join-technician" element={<JoinTechnician />} />
+            <Route
+              path="/dashboard"
               element={
                 <ProtectedRoute>
                   <Dashboard />
                 </ProtectedRoute>
-              } 
+              }
             />
             <Route 
               path="/book-service" 

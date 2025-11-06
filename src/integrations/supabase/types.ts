@@ -174,14 +174,18 @@ export type Database = {
           completed_jobs: number | null
           created_at: string | null
           experience_years: number | null
+          full_name: string | null
           hourly_rate: number
           id: string
           insurance_verified: boolean | null
           is_active: boolean | null
           is_verified: boolean | null
+          location: string | null
+          mobile_number: string | null
           profile_picture: string | null
           rating_average: number | null
           response_time_avg: number | null
+          sample_work_images: string[] | null
           service_area_cities: string[] | null
           service_area_radius_km: number | null
           services: string[]
@@ -198,14 +202,18 @@ export type Database = {
           completed_jobs?: number | null
           created_at?: string | null
           experience_years?: number | null
+          full_name?: string | null
           hourly_rate: number
           id?: string
           insurance_verified?: boolean | null
           is_active?: boolean | null
           is_verified?: boolean | null
+          location?: string | null
+          mobile_number?: string | null
           profile_picture?: string | null
           rating_average?: number | null
           response_time_avg?: number | null
+          sample_work_images?: string[] | null
           service_area_cities?: string[] | null
           service_area_radius_km?: number | null
           services: string[]
@@ -222,14 +230,18 @@ export type Database = {
           completed_jobs?: number | null
           created_at?: string | null
           experience_years?: number | null
+          full_name?: string | null
           hourly_rate?: number
           id?: string
           insurance_verified?: boolean | null
           is_active?: boolean | null
           is_verified?: boolean | null
+          location?: string | null
+          mobile_number?: string | null
           profile_picture?: string | null
           rating_average?: number | null
           response_time_avg?: number | null
+          sample_work_images?: string[] | null
           service_area_cities?: string[] | null
           service_area_radius_km?: number | null
           services?: string[]
