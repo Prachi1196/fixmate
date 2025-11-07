@@ -59,9 +59,11 @@ const Hero = () => {
               </Button>
             </Link>
             
-            <Button size="xl" variant="outline">
-              Join as Technician
-            </Button>
+            <Link to="/join-technician">
+              <Button size="xl" variant="outline">
+                Join as Technician
+              </Button>
+            </Link>
           </div>
 
           {/* Stats */}
