@@ -141,4 +141,82 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
+
+  /* Fabric-like wave animations for background */
+  @keyframes fabric-slow {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    25% {
+      transform: translate(2%, 1%) scale(1.02);
+    }
+    50% {
+      transform: translate(-1%, 2%) scale(1);
+    }
+    75% {
+      transform: translate(1%, -1%) scale(1.01);
+    }
+  }
+
+  @keyframes fabric-medium {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+      transform: translate(-2%, 1.5%) rotate(0.5deg);
+    }
+    66% {
+      transform: translate(1.5%, -1%) rotate(-0.5deg);
+    }
+  }
+
+  @keyframes fabric-shimmer {
+    0%, 100% {
+      opacity: 0.1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.15;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes wave-drift {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 100% 100%;
+    }
+  }
+
+  .animate-fabric-slow {
+    animation: fabric-slow 45s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-fabric-medium {
+    animation: fabric-medium 30s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-fabric-shimmer {
+    animation: fabric-shimmer 20s ease-in-out infinite;
+    will-change: opacity, transform;
+  }
+
+  .animate-wave-drift {
+    animation: wave-drift 60s linear infinite;
+    will-change: background-position;
+  }
+
+  /* Performance optimization for reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fabric-slow,
+    .animate-fabric-medium,
+    .animate-fabric-shimmer,
+    .animate-wave-drift {
+      animation: none;
+    }
+  }
 }

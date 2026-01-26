@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import AnimatedBackground from "@/components/AnimatedBackground";
 import Index from "./pages/Index";
 import BookService from "./pages/BookService";
 import Auth from "./pages/Auth";
@@ -23,6 +24,7 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      <AnimatedBackground />
       <Toaster />
       <Sonner />
       <BrowserRouter>
