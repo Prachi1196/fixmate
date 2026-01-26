@@ -49,7 +49,7 @@ interface Review {
   response_from_technician: string | null;
   helpful_count: number;
   created_at: string;
-  user_id: string;
+  technician_id: string;
 }
 
 interface Portfolio {
@@ -78,25 +78,27 @@ const TechnicianProfile = () => {
 
   const fetchTechnicianData = async () => {
     try {
-      // Fetch technician details
+      // Fetch technician details from public view (excludes contact info)
       const { data: techData, error: techError } = await supabase
-        .from("technicians")
+        .from("technicians_public" as any)
         .select("*")
         .eq("id", technicianId)
-        .single();
+        .maybeSingle();
 
       if (techError) throw techError;
-      setTechnician(techData);
+      if (techData) {
+        setTechnician(techData as unknown as Technician);
+      }
 
-      // Fetch reviews
+      // Fetch reviews from public view (excludes user_id and booking_id)
       const { data: reviewData, error: reviewError } = await supabase
-        .from("reviews")
+        .from("reviews_public" as any)
         .select("*")
         .eq("technician_id", technicianId)
         .order("created_at", { ascending: false });
 
       if (reviewError) throw reviewError;
-      setReviews(reviewData || []);
+      setReviews((reviewData || []) as unknown as Review[]);
 
       // Fetch portfolio
       const { data: portfolioData, error: portfolioError } = await supabase
