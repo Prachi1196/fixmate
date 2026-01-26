@@ -18,7 +18,23 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
+import { useAuth } from "@/contexts/AuthContext";
+import { z } from "zod";
 
+// Validation schema for booking data
+const bookingSchema = z.object({
+  service: z.string().min(1, "Service is required"),
+  description: z.string().max(1000).optional(),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().regex(/^[+]?[0-9]{10,15}$/, "Invalid phone number"),
+  address: z.string().min(5, "Address must be at least 5 characters").max(200),
+  city: z.string().min(2, "City is required"),
+  state: z.string().min(2, "State is required"),
+  zip: z.string().regex(/^[0-9]{5,6}$/, "Invalid ZIP code"),
+  name: z.string().min(2, "Name must be at least 2 characters").max(100),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Invalid date format"),
+  timeSlot: z.string().min(1, "Time slot is required"),
+});
 const services = [
   { id: "plumbing", name: "Plumbing", icon: Wrench, price: "From ₹699", description: "Pipe fixes, leak repairs, installations" },
   { id: "electrical", name: "Electrical", icon: Zap, price: "From ₹599", description: "Wiring, switches, appliance setup" },
@@ -56,12 +72,13 @@ const BookService = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useAuth();
   const [step, setStep] = useState(1);
   const [technicians, setTechnicians] = useState<Technician[]>([]);
   const [loadingTechnicians, setLoadingTechnicians] = useState(false);
   const [formData, setFormData] = useState({
     service: "",
-    technicianId: "",
+    selectedTechnicianId: "", // For UI display only, not saved to booking
     description: "",
     date: "",
     timeSlot: "",
@@ -78,14 +95,14 @@ const BookService = () => {
     termsAgreed: false,
   });
   const [isLoading, setIsLoading] = useState(false);
-  const [bookingId] = useState("FXM" + Math.random().toString(36).substr(2, 9).toUpperCase());
+  const [bookingId, setBookingId] = useState("");
 
   const progress = (step / 6) * 100;
 
   useEffect(() => {
     // Check if technician and service were pre-selected from profile page
     if (location.state?.technicianId) {
-      updateFormData("technicianId", location.state.technicianId);
+      updateFormData("selectedTechnicianId", location.state.technicianId);
       if (location.state.serviceType) {
         const serviceId = location.state.serviceType.toLowerCase().replace(' ', '');
         updateFormData("service", serviceId);
@@ -106,18 +123,17 @@ const BookService = () => {
       const selectedService = services.find(s => s.id === formData.service);
       if (!selectedService) return;
 
-      let query = supabase
-        .from("technicians")
+      // Use the public view that excludes sensitive contact info
+      const { data, error } = await supabase
+        .from("technicians_public" as any)
         .select("*")
-        .eq("is_active", true)
-        .eq("is_verified", true)
         .contains("services", [selectedService.name]);
 
-      const { data, error } = await query;
       if (error) throw error;
 
-      // Sort by recommended
-      const sorted = (data || []).sort((a, b) => {
+      // Sort by recommended - cast through unknown since view isn't in generated types
+      const techData = (data || []) as unknown as Technician[];
+      const sorted = techData.sort((a, b) => {
         const scoreA = a.rating_average * 0.5 + (a.completed_jobs / 100) * 0.3 + (a.is_verified ? 20 : 0);
         const scoreB = b.rating_average * 0.5 + (b.completed_jobs / 100) * 0.3 + (b.is_verified ? 20 : 0);
         return scoreB - scoreA;
@@ -148,15 +164,95 @@ const BookService = () => {
     if (step > 1) setStep(step - 1);
   };
 
-  const handleConfirmBooking = () => {
+  const handleConfirmBooking = async () => {
+    if (!user) {
+      toast({
+        title: "Authentication Required",
+        description: "Please sign in to complete your booking.",
+        variant: "destructive",
+      });
+      navigate("/auth");
+      return;
+    }
+
     setIsLoading(true);
-    setTimeout(() => {
-      setIsLoading(false);
+
+    try {
+      // Validate form data
+      const validationResult = bookingSchema.safeParse({
+        service: formData.service,
+        description: formData.description,
+        email: formData.email,
+        phone: formData.phone,
+        address: formData.address,
+        city: formData.city,
+        state: formData.state,
+        zip: formData.zip,
+        name: formData.name,
+        date: formData.isExpress ? new Date().toISOString().split('T')[0] : formData.date,
+        timeSlot: formData.isExpress ? "Express" : formData.timeSlot,
+      });
+
+      if (!validationResult.success) {
+        const firstError = validationResult.error.errors[0];
+        toast({
+          title: "Validation Error",
+          description: firstError.message,
+          variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+      }
+
+      const serviceName = services.find(s => s.id === formData.service)?.name || formData.service;
+
+      // Insert booking WITHOUT technician_id (security fix - technician must accept)
+      const { data, error } = await supabase
+        .from("bookings")
+        .insert({
+          user_id: user.id,
+          technician_id: null, // Technician is NOT assigned on creation for security
+          service_type: serviceName,
+          description: formData.description || null,
+          scheduled_date: formData.isExpress ? new Date().toISOString().split('T')[0] : formData.date,
+          scheduled_time: formData.isExpress ? "Express (Within 2 hours)" : formData.timeSlot,
+          address: {
+            street: formData.address,
+            city: formData.city,
+            state: formData.state,
+            zip: formData.zip,
+            name: formData.name,
+            phone: formData.phone,
+            email: formData.email,
+          },
+          status: "pending",
+          payment_status: "unpaid",
+          notes: formData.isExpress ? "Express service requested" : null,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      setBookingId(data.id.substring(0, 8).toUpperCase());
+      toast({
+        title: "Booking Confirmed!",
+        description: "Your service request has been submitted successfully.",
+      });
       setStep(6);
-    }, 2000);
+    } catch (error: any) {
+      console.error("Booking error:", error);
+      toast({
+        title: "Booking Failed",
+        description: error.message || "Failed to create booking. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const selectedTechnician = technicians.find(t => t.id === formData.technicianId);
+  const selectedTechnician = technicians.find(t => t.id === formData.selectedTechnicianId);
 
   const generateDates = () => {
     const dates = [];
@@ -287,10 +383,10 @@ const BookService = () => {
                     {technicians.slice(0, 5).map((tech) => (
                       <button
                         key={tech.id}
-                        onClick={() => updateFormData("technicianId", tech.id)}
+                        onClick={() => updateFormData("selectedTechnicianId", tech.id)}
                         className={cn(
                           "w-full p-4 rounded-lg border-2 transition-all text-left hover:shadow-lg",
-                          formData.technicianId === tech.id
+                          formData.selectedTechnicianId === tech.id
                             ? "border-primary bg-primary/10"
                             : "border-border hover:border-primary/50"
                         )}
@@ -356,7 +452,7 @@ const BookService = () => {
                             </div>
                           </div>
 
-                          {formData.technicianId === tech.id && (
+                          {formData.selectedTechnicianId === tech.id && (
                             <CheckCircle className="h-6 w-6 text-primary flex-shrink-0" />
                           )}
                         </div>
@@ -383,7 +479,7 @@ const BookService = () => {
               </Button>
               <Button
                 onClick={nextStep}
-                disabled={!formData.technicianId}
+                disabled={!formData.selectedTechnicianId}
                 size="lg"
                 className="gap-2"
               >

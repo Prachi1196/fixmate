@@ -56,11 +56,10 @@ const TechnicianListing = () => {
 
   const fetchTechnicians = async () => {
     try {
+      // Use public view that excludes sensitive contact info
       let query = supabase
-        .from("technicians")
-        .select("*")
-        .eq("is_active", true)
-        .eq("is_verified", true);
+        .from("technicians_public" as any)
+        .select("*");
 
       if (serviceType) {
         const formattedService = serviceType.charAt(0).toUpperCase() + serviceType.slice(1);
@@ -70,7 +69,7 @@ const TechnicianListing = () => {
       const { data, error } = await query;
 
       if (error) throw error;
-      setTechnicians(data || []);
+      setTechnicians((data || []) as unknown as Technician[]);
     } catch (error) {
       console.error("Error fetching technicians:", error);
       toast({
