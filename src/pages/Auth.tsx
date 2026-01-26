@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Mail, Wrench } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 
@@ -17,13 +17,17 @@ const Auth = () => {
   
   const { user, signInWithGoogle, signInWithEmail, signUpWithEmail } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  
+  // Get the redirect destination from state, default to home page
+  const from = (location.state as { from?: string })?.from || '/';
 
   // Redirect if already authenticated
   useEffect(() => {
     if (user) {
-      navigate('/dashboard');
+      navigate(from, { replace: true });
     }
-  }, [user, navigate]);
+  }, [user, navigate, from]);
 
   const handleGoogleSignIn = async () => {
     setLoading(true);
@@ -61,7 +65,7 @@ const Auth = () => {
       } else {
         await signInWithEmail(email, password);
       }
-      navigate('/dashboard');
+      navigate(from, { replace: true });
     } catch (error) {
       // Error handling is done in AuthContext
     } finally {
