@@ -77,6 +77,13 @@ export type Database = {
             referencedRelation: "technicians"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "bookings_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians_public"
+            referencedColumns: ["id"]
+          },
         ]
       }
       portfolio: {
@@ -116,6 +123,13 @@ export type Database = {
             columns: ["technician_id"]
             isOneToOne: false
             referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portfolio_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians_public"
             referencedColumns: ["id"]
           },
         ]
@@ -160,6 +174,13 @@ export type Database = {
             columns: ["technician_id"]
             isOneToOne: false
             referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians_public"
             referencedColumns: ["id"]
           },
         ]
@@ -274,7 +295,120 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      reviews_public: {
+        Row: {
+          created_at: string | null
+          helpful_count: number | null
+          id: string | null
+          rating: number | null
+          response_from_technician: string | null
+          review_text: string | null
+          technician_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          helpful_count?: number | null
+          id?: string | null
+          rating?: number | null
+          response_from_technician?: string | null
+          review_text?: string | null
+          technician_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          helpful_count?: number | null
+          id?: string | null
+          rating?: number | null
+          response_from_technician?: string | null
+          review_text?: string | null
+          technician_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reviews_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_technician_id_fkey"
+            columns: ["technician_id"]
+            isOneToOne: false
+            referencedRelation: "technicians_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      technicians_public: {
+        Row: {
+          background_check_status: string | null
+          bio: string | null
+          business_name: string | null
+          certifications: string[] | null
+          completed_jobs: number | null
+          created_at: string | null
+          experience_years: number | null
+          hourly_rate: number | null
+          id: string | null
+          insurance_verified: boolean | null
+          is_active: boolean | null
+          is_verified: boolean | null
+          profile_picture: string | null
+          rating_average: number | null
+          response_time_avg: number | null
+          sample_work_images: string[] | null
+          service_area_cities: string[] | null
+          service_area_radius_km: number | null
+          services: string[] | null
+          total_jobs: number | null
+        }
+        Insert: {
+          background_check_status?: string | null
+          bio?: string | null
+          business_name?: string | null
+          certifications?: string[] | null
+          completed_jobs?: number | null
+          created_at?: string | null
+          experience_years?: number | null
+          hourly_rate?: number | null
+          id?: string | null
+          insurance_verified?: boolean | null
+          is_active?: boolean | null
+          is_verified?: boolean | null
+          profile_picture?: string | null
+          rating_average?: number | null
+          response_time_avg?: number | null
+          sample_work_images?: string[] | null
+          service_area_cities?: string[] | null
+          service_area_radius_km?: number | null
+          services?: string[] | null
+          total_jobs?: number | null
+        }
+        Update: {
+          background_check_status?: string | null
+          bio?: string | null
+          business_name?: string | null
+          certifications?: string[] | null
+          completed_jobs?: number | null
+          created_at?: string | null
+          experience_years?: number | null
+          hourly_rate?: number | null
+          id?: string | null
+          insurance_verified?: boolean | null
+          is_active?: boolean | null
+          is_verified?: boolean | null
+          profile_picture?: string | null
+          rating_average?: number | null
+          response_time_avg?: number | null
+          sample_work_images?: string[] | null
+          service_area_cities?: string[] | null
+          service_area_radius_km?: number | null
+          services?: string[] | null
+          total_jobs?: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       has_role: {
