@@ -62,7 +62,7 @@ const LocationGlobe = () => {
 
   return (
     <div className="w-full flex justify-center px-4 py-12">
-      <div className="relative max-w-4xl w-full h-[500px] rounded-3xl overflow-hidden ring-2 ring-primary/20 shadow-[0_0_40px_-10px_hsl(245_75%_65%/0.3)] bg-slate-950">
+      <div className="relative max-w-4xl w-full h-[500px] rounded-3xl overflow-hidden ring-2 ring-primary/20 shadow-[var(--shadow-glow)] bg-background">
         {/* Headline overlay */}
         <div className="absolute top-6 left-0 right-0 z-20 text-center pointer-events-none">
           <h2 className="text-2xl md:text-3xl font-bold text-white drop-shadow-lg">
