@@ -9,6 +9,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import Index from "./pages/Index";
 import BookService from "./pages/BookService";
 import Auth from "./pages/Auth";
+import ResetPassword from "./pages/ResetPassword";
 import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 import ServicesPage from "./pages/ServicesPage";
@@ -18,6 +19,8 @@ import AboutPage from "./pages/AboutPage";
 import TechnicianListing from "./pages/TechnicianListing";
 import TechnicianProfile from "./pages/TechnicianProfile";
 import JoinTechnician from "./pages/JoinTechnician";
+import TermsPage from "./pages/TermsPage";
+import PrivacyPage from "./pages/PrivacyPage";
 
 const queryClient = new QueryClient();
 
@@ -38,7 +41,10 @@ const App = () => (
             <Route path="/features" element={<FeaturesPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/join-technician" element={<JoinTechnician />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route
               path="/dashboard"
               element={
@@ -47,13 +53,13 @@ const App = () => (
                 </ProtectedRoute>
               }
             />
-            <Route 
-              path="/book-service" 
+            <Route
+              path="/book-service"
               element={
                 <ProtectedRoute>
                   <BookService />
                 </ProtectedRoute>
-              } 
+              }
             />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
