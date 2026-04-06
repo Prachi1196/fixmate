@@ -928,18 +928,36 @@ const BookService = () => {
 
                 {/* Action Buttons */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-                  <Button variant="outline" className="gap-2">
+                  <Button variant="outline" className="gap-2" onClick={handleCallTechnician}>
                     <Phone className="h-4 w-4" />
                     Call Technician
                   </Button>
-                  <Button variant="outline" className="gap-2">
+                  <Button variant="outline" className="gap-2" onClick={handleReschedule}>
                     <Calendar className="h-4 w-4" />
                     Reschedule
                   </Button>
-                  <Button variant="destructive" className="gap-2">
+                  <Button variant="destructive" className="gap-2" onClick={() => setShowCancelDialog(true)}>
                     Cancel Booking
                   </Button>
                 </div>
+
+                {/* Cancel Confirmation Dialog */}
+                <AlertDialog open={showCancelDialog} onOpenChange={setShowCancelDialog}>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Cancel Booking?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Are you sure you want to cancel this booking? This action cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Keep Booking</AlertDialogCancel>
+                      <AlertDialogAction onClick={handleCancelBooking} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        Yes, Cancel
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
 
                 {/* Confirmation Message */}
                 <div className="mt-6 p-4 bg-primary/10 border border-primary/30 rounded-lg">
