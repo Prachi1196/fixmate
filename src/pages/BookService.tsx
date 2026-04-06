@@ -100,6 +100,31 @@ const BookService = () => {
   });
   const [isLoading, setIsLoading] = useState(false);
   const [bookingId, setBookingId] = useState("");
+  const [showCancelDialog, setShowCancelDialog] = useState(false);
+
+  const handleCancelBooking = async () => {
+    if (!bookingId) return;
+    try {
+      const { error } = await supabase
+        .from("bookings")
+        .update({ status: "cancelled" })
+        .eq("id", bookingId);
+      if (error) throw error;
+      toast({ title: "Booking Cancelled", description: "Your booking has been cancelled successfully." });
+      navigate("/");
+    } catch {
+      toast({ title: "Error", description: "Failed to cancel booking. Please try again.", variant: "destructive" });
+    }
+    setShowCancelDialog(false);
+  };
+
+  const handleReschedule = () => {
+    setStep(3);
+  };
+
+  const handleCallTechnician = () => {
+    toast({ title: "Connecting...", description: "Connecting you to your technician..." });
+  };
 
   const progress = (step / 6) * 100;
 
