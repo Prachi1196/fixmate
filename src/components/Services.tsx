@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 import { 
   Wrench, 
   Zap, 
@@ -62,6 +63,7 @@ const services = [
 ];
 
 const Services = () => {
+  const navigate = useNavigate();
   return (
     <section className="py-20 bg-muted/30">
       <div className="container px-4 md:px-6">
@@ -81,6 +83,7 @@ const Services = () => {
             return (
               <Card 
                 key={index}
+                onClick={() => navigate(`/services/${service.title.toLowerCase().replace(' ', '-')}/technicians`)}
                 className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer group bg-card border-border"
               >
                 <div className={`inline-flex p-3 rounded-lg bg-muted/50 mb-4 group-hover:scale-110 transition-transform ${service.color}`}>
