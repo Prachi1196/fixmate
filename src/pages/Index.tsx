@@ -7,11 +7,12 @@ import Features from "@/components/Features";
 
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
 const Index = () => {
   const location = useLocation();
+  const [selectedService, setSelectedService] = useState<string | null>(null);
 
   useEffect(() => {
     if (location.state?.scrollTo) {
@@ -28,15 +29,33 @@ const Index = () => {
     }
   }, [location]);
 
+  const handleServiceSelect = (service: string) => {
+    setSelectedService((prev) => (prev === service ? null : service));
+    setTimeout(() => {
+      const el = document.getElementById("available-technicians");
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+    }, 50);
+  };
+
   return (
     <div className="min-h-screen">
       <Navbar />
       <main className="pt-16">
         <Hero />
         <div id="services">
-          <Services />
+          <Services
+            selectedService={selectedService}
+            onSelectService={handleServiceSelect}
+          />
         </div>
-        <AvailableTechnicians />
+        <AvailableTechnicians
+          selectedService={selectedService}
+          onClearFilter={() => setSelectedService(null)}
+        />
         <div id="how-it-works">
           <HowItWorks />
         </div>
