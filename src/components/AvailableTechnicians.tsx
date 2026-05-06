@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Star, MapPin, Briefcase, CheckCircle, Phone, Heart, Clock } from "lucide-react";
+import { Star, MapPin, Briefcase, CheckCircle, Phone, Heart, Clock, X } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 type Technician = {
@@ -35,7 +35,19 @@ const TECHNICIANS: Technician[] = [
   { id: "pa2", name: "Ajay Chavan", service: "Painting", experience: 6, rating: 4.7, jobsCompleted: 265, availability: "Available Tomorrow", location: "Shivajinagar", charge: 1349 },
 ];
 
-const SERVICES = ["Plumbing", "Electrical", "HVAC", "Appliance Repair", "Carpentry", "Painting"];
+const ALL_SERVICES = ["Plumbing", "Electrical", "HVAC", "Appliance Repair", "Carpentry", "Painting"];
+
+// Map service card titles to internal technician service categories
+const SERVICE_MAP: Record<string, string[]> = {
+  "Plumbing": ["Plumbing"],
+  "Electrical": ["Electrical"],
+  "AC Service": ["HVAC"],
+  "Appliance Fix": ["Appliance Repair"],
+  "Home Renovation": ["Carpentry", "Painting"],
+  "Computer Repair": [],
+  "Vehicle Repair": [],
+  "Mobile Repair": [],
+};
 
 const isAvailableNow = (status: string) => status.toLowerCase().includes("today") || status.toLowerCase().includes("hours");
 
@@ -120,37 +132,73 @@ const TechnicianCard = ({ tech }: { tech: Technician }) => {
   );
 };
 
-const AvailableTechnicians = () => {
+interface AvailableTechniciansProps {
+  selectedService?: string | null;
+  onClearFilter?: () => void;
+}
+
+const AvailableTechnicians = ({ selectedService, onClearFilter }: AvailableTechniciansProps) => {
+  const visibleServices = useMemo(() => {
+    if (!selectedService) return ALL_SERVICES;
+    const mapped = SERVICE_MAP[selectedService];
+    if (!mapped) return [];
+    return mapped.filter((s) => ALL_SERVICES.includes(s));
+  }, [selectedService]);
+
+  const hasResults = visibleServices.some((s) => TECHNICIANS.some((t) => t.service === s));
+
   return (
-    <section id="available-technicians" className="py-20 bg-muted/30">
+    <section id="available-technicians" className="py-20 bg-muted/30 scroll-mt-20">
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <Badge variant="secondary" className="mb-4">Top Rated Pros</Badge>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">Available Technicians</h2>
           <p className="text-lg text-muted-foreground">
-            Verified professionals ready to help you today across every service category
+            {selectedService
+              ? `Showing technicians for ${selectedService}`
+              : "Verified professionals ready to help you today across every service category"}
           </p>
+          {selectedService && (
+            <Button variant="outline" size="sm" className="mt-4" onClick={onClearFilter}>
+              <X className="h-4 w-4 mr-1" />
+              Clear filter
+            </Button>
+          )}
         </div>
 
-        <div className="space-y-12">
-          {SERVICES.map((service) => {
-            const techs = TECHNICIANS.filter((t) => t.service === service);
-            return (
-              <div key={service}>
-                <div className="flex items-center gap-3 mb-6">
-                  <Briefcase className="h-5 w-5 text-primary" />
-                  <h3 className="text-2xl font-bold">{service}</h3>
-                  <div className="flex-1 h-px bg-border" />
+        {!hasResults ? (
+          <Card className="p-10 text-center max-w-xl mx-auto">
+            <p className="text-lg text-muted-foreground">
+              No technicians available for this service
+            </p>
+            {onClearFilter && (
+              <Button variant="outline" className="mt-4" onClick={onClearFilter}>
+                View all technicians
+              </Button>
+            )}
+          </Card>
+        ) : (
+          <div className="space-y-12">
+            {visibleServices.map((service) => {
+              const techs = TECHNICIANS.filter((t) => t.service === service);
+              if (techs.length === 0) return null;
+              return (
+                <div key={service}>
+                  <div className="flex items-center gap-3 mb-6">
+                    <Briefcase className="h-5 w-5 text-primary" />
+                    <h3 className="text-2xl font-bold">{service}</h3>
+                    <div className="flex-1 h-px bg-border" />
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {techs.map((tech) => (
+                      <TechnicianCard key={tech.id} tech={tech} />
+                    ))}
+                  </div>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {techs.map((tech) => (
-                    <TechnicianCard key={tech.id} tech={tech} />
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
