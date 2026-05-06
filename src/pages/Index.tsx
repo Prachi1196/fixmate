@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
-import LocationGlobe from "@/components/LocationGlobe";
+
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
@@ -35,7 +35,7 @@ const Index = () => {
         <div id="services">
           <Services />
         </div>
-        <LocationGlobe />
+        
         <div id="how-it-works">
           <HowItWorks />
         </div>
