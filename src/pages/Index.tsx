@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import AvailableTechnicians from "@/components/AvailableTechnicians";
 import HowItWorks from "@/components/HowItWorks";
 import Features from "@/components/Features";
 
@@ -35,7 +36,7 @@ const Index = () => {
         <div id="services">
           <Services />
         </div>
-        
+        <AvailableTechnicians />
         <div id="how-it-works">
           <HowItWorks />
         </div>
