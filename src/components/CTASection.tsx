@@ -53,22 +53,24 @@ const CTASection = () => {
               <p className="text-secondary-foreground/90 text-lg">
                 Join our network of professionals and connect with customers looking for your skills.
               </p>
-              <Button size="lg" className="bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 group">
-                Join Now
-                <svg
-                  className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                  />
-                </svg>
-              </Button>
+              <Link to="/join-technician">
+                <Button size="lg" className="bg-secondary-foreground text-secondary hover:bg-secondary-foreground/90 group">
+                  Join Now
+                  <svg
+                    className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M13 7l5 5m0 0l-5 5m5-5H6"
+                    />
+                  </svg>
+                </Button>
+              </Link>
             </div>
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary-foreground/10 rounded-full -ml-32 -mb-32 blur-3xl" />
           </Card>

@@ -1,75 +1,82 @@
 import { Button } from "@/components/ui/button";
-import { Wrench } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Wrench, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Hero = () => {
-  return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+  const { user, role } = useAuth();
+  const navigate = useNavigate();
+  const isTechnician = role === 'technician';
 
-      {/* Content */}
+  return (
+    <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden py-20 bg-gradient-to-b from-background to-muted/20">
+      {/* Background Decorative Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 -left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 -right-10 w-72 h-72 bg-secondary/5 rounded-full blur-3xl animate-pulse delay-700" />
+      </div>
+
       <div className="container relative z-10 px-4 md:px-6">
-        <div className="max-w-3xl space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-1000">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary backdrop-blur-sm border border-primary/20 animate-fade-in">
             <Wrench className="h-4 w-4" />
-            <span>Trusted by 50,000+ customers</span>
+            <span>{isTechnician ? "Technician Portal" : "Professional Repair Services"}</span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-            <span className="text-primary font-extrabold">Licensed</span> Technicians At Your Door Within{" "}
-            <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent animate-gradient">
-              2 Hours
-            </span>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight animate-slide-up">
+            {isTechnician ? (
+              <>Grow Your Business <br /><span className="text-primary">Find Local Jobs</span></>
+            ) : (
+              <>Expert Technicians <br /><span className="text-primary font-extrabold">At Your Door</span></>
+            )}
           </h1>
           
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl flex flex-wrap items-center gap-2">
-            <span>Fixed prices</span>
-            <span className="text-primary">•</span>
-            <span>No hidden charges</span>
-            <span className="text-primary">•</span>
-            <span>Background-checked professionals</span>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto flex flex-wrap justify-center items-center gap-4 animate-fade-in delay-300">
+            {isTechnician ? (
+              <>
+                <span className="flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-primary" /> Instant Jobs</span>
+                <span className="flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-primary" /> Low Fees</span>
+                <span className="flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-primary" /> Flexible Work</span>
+              </>
+            ) : (
+              <>
+                <span className="flex items-center gap-1"><CheckCircle2 className="h-4 w-4 text-primary" /> Fixed prices</span>
+                <span className="flex items-center gap-1"><CheckCircle2 className="h-4 w-4 text-primary" /> Verified Pros</span>
+                <span className="flex items-center gap-1"><CheckCircle2 className="h-4 w-4 text-primary" /> Doorstep Service</span>
+              </>
+            )}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Link to="/book-service">
-              <Button size="xl" variant="gradient" className="group">
-                Book a Service
-                <svg
-                  className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4 animate-slide-up delay-500">
+            {isTechnician ? (
+              <Button size="lg" onClick={() => navigate('/dashboard')} className="group h-14 px-8 text-lg">
+                View My Jobs
+                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Button>
+            ) : (
+              <>
+                <Button 
+                  size="lg" 
+                  variant="gradient" 
+                  onClick={() => navigate('/book-service')}
+                  className="group h-14 px-8 text-lg"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M13 7l5 5m0 0l-5 5m5-5H6"
-                  />
-                </svg>
-              </Button>
-            </Link>
-            
-            <Link to="/join-technician">
-              <Button size="xl" variant="outline">
-                Join as Technician
-              </Button>
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="flex flex-wrap gap-8 pt-8">
-            <div>
-              <div className="text-3xl font-bold text-primary">50K+</div>
-              <div className="text-sm text-muted-foreground">Happy Customers</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-secondary">5K+</div>
-              <div className="text-sm text-muted-foreground">Verified Technicians</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold text-accent">4.8★</div>
-              <div className="text-sm text-muted-foreground">Average Rating</div>
-            </div>
+                  Book a Service
+                  <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                </Button>
+                
+                {!user && (
+                  <Button 
+                    size="lg" 
+                    variant="outline" 
+                    onClick={() => navigate('/join-technician')}
+                    className="h-14 px-8 text-lg"
+                  >
+                    Become a Worker
+                  </Button>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>

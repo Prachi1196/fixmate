@@ -12,12 +12,12 @@ import {
 import { cn } from "@/lib/utils";
 
 const services = [
-  { icon: Zap, title: "Electrical", description: "Wiring, fixtures, and electrical repairs", color: "text-amber-500" },
-  { icon: Droplets, title: "Plumbing", description: "Pipes, leaks, and drainage solutions", color: "text-blue-500" },
+  { icon: Zap, title: "Electrician", description: "Wiring, fixtures, and electrical repairs", color: "text-amber-500" },
+  { icon: Droplets, title: "Plumber", description: "Pipes, leaks, and drainage solutions", color: "text-blue-500" },
   { icon: Laptop, title: "Computer Repair", description: "Hardware and software troubleshooting", color: "text-purple-500" },
-  { icon: AirVent, title: "AC Service", description: "Installation, repair, and maintenance", color: "text-cyan-500" },
-  { icon: Car, title: "Vehicle Repair", description: "Auto diagnostics and mechanical work", color: "text-red-500" },
-  { icon: Home, title: "Home Renovation", description: "Painting, carpentry, and remodeling", color: "text-orange-500" },
+  { icon: AirVent, title: "AC Repair", description: "Installation, repair, and maintenance", color: "text-cyan-500" },
+  { icon: Car, title: "Mechanic", description: "Auto diagnostics and mechanical work", color: "text-red-500" },
+  { icon: Home, title: "Carpenter", description: "Furniture, woodwork, and home remodeling", color: "text-orange-500" },
   { icon: Wrench, title: "Appliance Fix", description: "Washing machines, refrigerators, and more", color: "text-green-500" },
   { icon: Smartphone, title: "Mobile Repair", description: "Screen, battery, and component replacement", color: "text-pink-500" },
 ];

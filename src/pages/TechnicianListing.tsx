@@ -30,7 +30,6 @@ interface Technician {
   rating_average: number;
   total_jobs: number;
   completed_jobs: number;
-  user_id: string;
 }
 
 const TechnicianListing = () => {

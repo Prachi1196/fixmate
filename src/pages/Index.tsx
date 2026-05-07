@@ -2,8 +2,6 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import AvailableTechnicians from "@/components/AvailableTechnicians";
-import HowItWorks from "@/components/HowItWorks";
-import Features from "@/components/Features";
 
 import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
@@ -56,12 +54,6 @@ const Index = () => {
           selectedService={selectedService}
           onClearFilter={() => setSelectedService(null)}
         />
-        <div id="how-it-works">
-          <HowItWorks />
-        </div>
-        <div id="features">
-          <Features />
-        </div>
         <CTASection />
       </main>
       <Footer />
